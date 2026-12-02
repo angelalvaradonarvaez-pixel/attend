@@ -55,6 +55,22 @@
             font-size: 0.95rem;
         }
 
+        .label-primary {
+           font-family: 'IM Fell English', serif;
+          color: #759715;
+          margin-bottom: 8px;
+          letter-spacing: 1px;
+          font-size: 2 rem;
+        }
+
+        .label-accent {
+          font-family: 'IM Fell English', serif;  
+          color: #d97706;
+          margin-bottom: 8px;
+          letter-spacing: 1px;
+          font-size: 2 rem;
+        }
+
         select {
             width: 100%;
             padding: 12px 15px;
@@ -119,6 +135,55 @@
         }
         input[type=number] {
             -moz-appearance: textfield; /* Firefox */
+        }
+        .section-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to bottom, #37804e 0%, #247405 100%);
+            color: var(--brass-light);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid var(--brass-mid);
+            border-radius: 2px;
+            cursor: pointer;
+            text-shadow: 1px 1px 2px #000;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        .section-btn:hover {
+           background: linear-gradient(to bottom, var(--brass-mid) 0%, var(--brass-dark) 100%);
+            color: #fff;
+            box-shadow: 0 6px 8px rgba(0,0,0,0.6), inset 0 0 8px rgba(212, 175, 55, 0.5);
+            transform: translateY(-1px);
+        }
+        
+        .darkgreen-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(to bottom, #304637 0%, #133d02 100%);
+            color: var(--brass-light);
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid var(--brass-mid);
+            border-radius: 2px;
+            cursor: pointer;
+            text-shadow: 1px 1px 2px #000;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        .darkgreen-btn:hover {
+           background: linear-gradient(to bottom, var(--brass-mid) 0%, var(--brass-dark) 100%);
+            color: #fff;
+            box-shadow: 0 6px 8px rgba(0,0,0,0.6), inset 0 0 8px rgba(212, 175, 55, 0.5);
+            transform: translateY(-1px);
         }
 
         /* Brass Plate Submit Button */

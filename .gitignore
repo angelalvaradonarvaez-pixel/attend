@@ -1,11 +1,3 @@
-    <?php switch ($subtema) {
-            case 'Turnos': ?>
-               <?php echo " <script>document.location.href= './turnos.php'; </script>"; ?>
-          <?php break; ?> 
-          <?php case 'Departamentos': ?>
-               <?php echo " <script>document.location.href= './departamentos.php'; </script>"; ?>
-          <?php break; ?> 
-          <?php case 'Sucursales': ?>
-                <?php echo " <script>document.location.href= './sucursales.php'; </script>"; ?>
-         <?php break; ?>  
-          }   
+test2.php
+test3.php
+antiguo_agregar_patron.php

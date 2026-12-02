@@ -17,11 +17,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
         echo "<SCRIPT>window.location='$url';</SCRIPT>";
     } else {
         $text_idsuc = strtoupper(trim($_REQUEST['text_idsuc']));
-        $text_dessuc = strtoupper(trim($_REQUEST['text_dessuc']));
+        $text_dessuc = trim($_REQUEST['text_dessuc']);
     }
 } else {  // GET request, initialize form fields with request parameters if available
     $text_idsuc = strtoupper(trim($_REQUEST['text_idsuc'] ?? ''));
-    $text_dessuc = strtoupper(trim($_REQUEST['text_dessuc'] ?? ''));
+    $text_dessuc = trim($_REQUEST['text_dessuc'] ?? '');
     if (isset($_REQUEST['mensaje'])) {
         $message = $_REQUEST['mensaje'];
     } else {

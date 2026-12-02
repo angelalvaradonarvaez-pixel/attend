@@ -118,8 +118,11 @@ if ($dbconn) {
                 <?php if (!empty($records)): ?>
                     <?php foreach ($records as $row): ?>
                         <tr>                            
-                            <td><input value='-' alt='Borrar' onclick='confirma_borrado("<?php echo $row['idpat']; ?>","patron")' type='button' ></td>   
-                            <td><a href='editar_patron.php?idpat=<?php echo $row['idpat']; ?>'><?php echo htmlspecialchars($row['idpat']); ?></a></td>                                          
+                            <td><input value='-' alt='Borrar' onclick='confirma_borrado("<?php echo $row['idpat']; ?>","patron")' type='button' ></td> 
+
+                            <td><a href='editar_patron.php?idpat=<?php echo $row['idpat']; ?>'><?php echo htmlspecialchars($row['idpat']); ?></a></td>   
+
+                                                                      
                             <td><?php echo htmlspecialchars($row['nombre']); ?></td>
                             <td><?php echo htmlspecialchars($row['rfc']); ?></td>
                             <td><?php echo htmlspecialchars($row['regpat']); ?></td>

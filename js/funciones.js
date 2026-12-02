@@ -13,7 +13,9 @@ function confirma_borrado(id,modulo)
            case "usuario":  
                 document.location.href = "borra_usuario.php?registro="+id; 
            break;
-
+           case "patron":  
+                document.location.href = "borra_patron.php?registro="+id; 
+           break;
            }
     }
     else 
@@ -33,6 +35,9 @@ function regresar(modulo){
            break;
            case "usuario":  
                 document.location.href = "usuarios.php"; 
+           break;
+           case "patron":  
+                document.location.href = "patrones.php"; 
            break;
 
            }
