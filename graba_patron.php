@@ -3,7 +3,7 @@
 // --------------------------------------------------------------------------------
 //        SE FORMATEAN  (A MAYUSCULAS)  LAS VARIABLES
 // ----------------------------------------------------------------------------------
-$idpat = htmlspecialchars($_REQUEST['text_idpat']);
+$idpat = htmlspecialchars( strtoupper($_REQUEST['text_idpat']));
 $razsoc = htmlspecialchars($_REQUEST['text_razsoc']);
 $nombre = htmlspecialchars($_REQUEST['text_nombre']);
 $rfc = htmlspecialchars($_REQUEST['text_rfc']);
@@ -48,7 +48,7 @@ if ($exists)  // REGISTRO YA EXISTE
 {
     $url = 'agregar_patron.php?mensaje=el patron ' . $idpat . ' ! ya existe  !';;
     $url .= '&color=red';
-    $url .= '&text_razsoc=' . $_REQUEST['text_razsoc'];
+    $url .= '&text_razsoc=' .  strtoupper($_REQUEST['text_razsoc']);
     $url .= '&text_nombre=' . $_REQUEST['text_nombre'];
     $url .= '&text_rfc=' . $_REQUEST['text_rfc'];
     $url .= '&text_regpat=' . $_REQUEST['text_regpat'];
@@ -88,11 +88,6 @@ if ($exists)  // REGISTRO YA EXISTE
         $url .= '&text_tel2=' . $tel2;
         $url .= '&text_email=' . $email;
         echo "<SCRIPT>window.location='$url';</SCRIPT>";
-
-        //    <a href='agregar_patron.php?'>Nuevo patrón</a>
-        //   <a href='patrones.php?'>Ver patrones</a>
-        //    <a href='index.php?'>Menu</a>
-
         // ------------------------------------------------------------------
     } catch (PDOException $e) {
         // Check for duplicate primary key error (SQLSTATE 23505)

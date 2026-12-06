@@ -3,9 +3,7 @@
 function isStrictAlphanumeric(string $text): bool
 {
     return preg_match('/^[A-Za-z0-9-]+$/', $text) === 1;
-
 }
-
 
 function valida_campo(string $text, string $tipo, string $nombre_campo, string $pronombre): string
 {
@@ -36,23 +34,32 @@ function valida_campo(string $text, string $tipo, string $nombre_campo, string $
             break;
         case 'seleccionado':
             if (empty($text)) {
-                $message_error = '<br> '.'Especifique ' .  strtolower($pronombre) . ' ' . strtolower($nombre_campo) . '.';
+                $message_error = '<br> ' . 'Especifique ' . strtolower($pronombre) . ' ' . strtolower($nombre_campo) . '.';
             }
             break;
         case 'email':
             if (empty($text)) {
-                $message_error = '<br> '.'Especifique ' .  strtolower($pronombre) . ' ' . strtolower($nombre_campo) . '.';
+                $message_error = '<br> ' . 'Especifique ' . strtolower($pronombre) . ' ' . strtolower($nombre_campo) . '.';
             } else {
                 if (!filter_var($text, FILTER_VALIDATE_EMAIL)) {
                     $message_error = '<br> ' . $pronombre . ' ' . strtolower($nombre_campo) . ' tiene formato inválido.';
                 }
             }
             break;
-
-
-
+        case 'registro_patronal':
+            if (empty($text)) {
+                $message_error = '<br> ' . 'Especifique ' . strtolower($pronombre) . ' ' . strtolower($nombre_campo) . '.';
+            } else {
+                $text = mb_strtoupper($text, 'UTF-8');
+                // 1 letra + 9 números + 1 dígito verificador
+                if (!preg_match('/^[A-ZÑ][0-9]{9}[0-9]$/u', $text)) {
+                    $message_error = 'El formato del registro patronal no es válido. Debe tener 1 letra y 10 dígitos.';
+                }
             }
+            break;
+    }
     return ($message_error);
 }
+
 
 ?>

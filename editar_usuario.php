@@ -95,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // SI LA PAGINA SE LLAMA A SI MISMA
   <body>
     <h1>Editar usuario</h1>
     <div class="steampunk-ledger">
-        <form name='fsucursal' method="POST" action=''>               
+        <form name='fusuarios' method="POST" action=''>               
          
             <div class="form-group">
                 <label for="text_usuario">Usuario</label>

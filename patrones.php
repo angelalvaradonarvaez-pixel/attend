@@ -71,15 +71,14 @@ if ($dbconn) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro de Patrones</title>
     <script type="text/javascript" src="./js/funciones.js"></script>
-      <link rel="stylesheet" href="./css/style.css">
+     <link rel="stylesheet" href="./css/style.css">
      <link rel="stylesheet" href="./css/style2.css">
-      <link rel="stylesheet" href="./css/style_captura.css">
+     <link rel="stylesheet" href="./css/style_captura.css">
     <!-- Import Victorian-style serif font -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English&display=swap" rel="stylesheet">
   
 </head>
 <body>
-
     <h1>Patrones</h1>
      <?php echo patrones_steampunk_menu($menu_abc); ?>
      <br>
@@ -119,10 +118,7 @@ if ($dbconn) {
                     <?php foreach ($records as $row): ?>
                         <tr>                            
                             <td><input value='-' alt='Borrar' onclick='confirma_borrado("<?php echo $row['idpat']; ?>","patron")' type='button' ></td> 
-
-                            <td><a href='editar_patron.php?idpat=<?php echo $row['idpat']; ?>'><?php echo htmlspecialchars($row['idpat']); ?></a></td>   
-
-                                                                      
+                            <td><a href='editar_patron.php?text_idpat=<?php echo $row['idpat']; ?>'><?php echo htmlspecialchars($row['idpat']); ?></a></td>                                                                         
                             <td><?php echo htmlspecialchars($row['nombre']); ?></td>
                             <td><?php echo htmlspecialchars($row['rfc']); ?></td>
                             <td><?php echo htmlspecialchars($row['regpat']); ?></td>

@@ -13,7 +13,8 @@
             background-color: #120d0b;
             background-image: radial-gradient(circle, #2b201b 0%, #120d0b 100%);
             color: var(--parchment);
-            font-family: 'IM Fell English', serif;
+            /* font-family: 'IM Fell English', serif; */
+            font-family: 'monospace', serif; 
             margin: 0;
             padding: 40px 20px;
             display: flex;

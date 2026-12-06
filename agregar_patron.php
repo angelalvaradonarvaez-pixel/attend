@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
             $error_seccion1 .= valida_campo($text_razsoc, 'texto', 'Razón Social', 'La');
             $error_seccion1 .= valida_campo($text_nombre, 'texto', 'Nombre', 'El');
             $error_seccion1 .= valida_campo($text_rfc, 'alfanumerico', 'RFC', 'El');
-            $error_seccion1 .= valida_campo($text_regpat, 'alfanumerico', 'Registro Patronal', 'El');
+            $error_seccion1 .= valida_campo($text_regpat, 'registro_patronal', 'Registro Patronal', 'El');           
 
             if (empty($error_seccion1)) {
                 $error_seccion2 = '';
@@ -136,11 +136,11 @@ switch ($step) {
 
             <div class="form-group">
                 <label for="text_rfc">RFC</label>
-                <input type="text" id="text_rfc" name="text_rfc" maxlength="15" autocomplete="off" value="<?php echo $text_rfc; ?>" >
+                <input type="text" id="text_rfc" name="text_rfc" maxlength="15" autocomplete="off"  style="text-transform: uppercase;" value="<?php echo $text_rfc; ?>" >
             </div>
             <div class="form-group">
                 <label for="text_regpat">Registro Patronal</label>
-                <input type="text" id="text_regpat" name="text_regpat" maxlength="15" autocomplete="off" value="<?php echo $text_regpat; ?>" >
+                <input type="text" id="text_regpat" name="text_regpat" maxlength="15" autocomplete="off" style="text-transform: uppercase;" value="<?php echo $text_regpat; ?>" >
             </div>
 
            <div style="display: flex; gap: 10px;">
@@ -188,7 +188,7 @@ switch ($step) {
             </div> 
             <div class="form-group">
                 <label for="text_email">Correo electrónico</label>
-                <input type="text" id="text_email" name="text_email" maxlength="80" autocomplete="off" value="<?php echo $text_email; ?>" >
+                <input type="text" id="text_email" name="text_email" maxlength="80" autocomplete="off" style="text-transform: lowercase;" value="<?php echo $text_email; ?>" >
             </div> 
 
            <div style="display: flex; gap: 10px;">

@@ -11,7 +11,8 @@ body {
   background-color: #120d0b;
   background-image: radial-gradient(circle, #2b201b 0%, #120d0b 100%);
   color: var(--parchment);
-  font-family: "IM Fell English", serif;
+  /* font-family: "IM Fell English", serif; */
+  font-family: 'monospace', serif;   
   margin: 0;
   padding: 40px 20px;
   display: flex;
@@ -60,7 +61,8 @@ select {
   color: #2c221e;
   border: 2px solid var(--brass-mid);
   padding: 5px 10px;
-  font-family: "IM Fell English", serif;
+  /* font-family: "IM Fell English", serif; */
+  font-family: 'monospace', serif; 
   font-size: 1rem;
   cursor: pointer;
 }
@@ -78,7 +80,8 @@ select {
 .ledger-table th {
   background: linear-gradient(to bottom, #4a3b32 0%, #291f1a 100%);
   color: var(--brass-light);
-  font-family: "Cinzel", serif;
+  /* font-family: "Cinzel", serif; */
+  font-family: 'monospace', serif; 
   padding: 12px;
   border-bottom: 3px solid var(--brass-mid);
   text-align: left;
@@ -152,7 +155,8 @@ select {
 }
 
 .page-info {
-  font-family: "Cinzel", serif;
+  /* font-family: "Cinzel", serif; */
+  font-family: 'monospace', serif; 
   color: var(--brass-light);
   font-size: 0.95rem;
 }
