@@ -16,6 +16,9 @@ function confirma_borrado(id,modulo)
            case "patron":  
                 document.location.href = "borra_patron.php?registro="+id; 
            break;
+           case "empleado":  
+                document.location.href = "borra_empleado.php?registro="+id; 
+           break;
            }
     }
     else 
@@ -38,6 +41,9 @@ function regresar(modulo){
            break;
            case "patron":  
                 document.location.href = "patrones.php"; 
+           break;
+           case "empleado":  
+                document.location.href = "empleados.php"; 
            break;
 
            }

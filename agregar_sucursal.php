@@ -46,12 +46,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
     <div class="steampunk-ledger">
         <form name='fsucursal' method="POST" action=''>            
             <div class="form-group">
-                <label for="text_idsuc">ID</label>
+                <label for="text_idsuc">*ID</label>
                  <!-- Standard text field -->
                 <input type="text" id="text_idsuc" name="text_idsuc" maxlength="20" autocomplete="off" value="<?php echo $text_idsuc; ?>" >
             </div>
             <div class="form-group">
-                <label for="text_dessuc">Descripción</label>
+                <label for="text_dessuc">*Descripción</label>
                 <!-- Standard text field -->
                 <input type="text" id="text_dessuc" name="text_dessuc" maxlength="40" autocomplete="off" value="<?php echo $text_dessuc; ?>" >
             </div>

@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
     <div class="steampunk-ledger">
         <form name='fpatrones' method="POST" action=''>    
             <div class="form-group">
-                <label for="text_idpat">ID</label>
+                <label for="text_idpat">*ID</label>
                 <input type="text" id="text_idpat" name="text_idpat" maxlength="10" autocomplete="off" value="<?php echo $text_idpat; ?>" >
             </div>
            <div style="display: flex; gap: 10px;">

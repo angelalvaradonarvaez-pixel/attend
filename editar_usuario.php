@@ -104,7 +104,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // SI LA PAGINA SE LLAMA A SI MISMA
             </div>
 
            <div class="form-group">
-            <label for="text_contra">Contraseña:</label>
+            <label for="text_contra">*Contraseña:</label>
                <div  class="password-wrapper">
                 <input type="password" id="text_contra" name="text_contra" maxlength="15" autocomplete="off" value="<?php echo $text_contra; ?>" >
                 <i id="togglePass" class="fa-solid fa-eye" onclick="togglePasswordVisibility()"></i>
@@ -112,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // SI LA PAGINA SE LLAMA A SI MISMA
             </div>
 
             <div class="form-group">
-                <label for="lsttipo">Tipo de usuario:</label>
+                <label for="lsttipo">*Tipo de usuario:</label>
                 <select id="lsttipo" name="lsttipo">
                     <option value="" disabled <?php echo ($lst_tipo == '') ? 'selected' : ''; ?>>-- Seleccione una opción --</option>
                     <option value="administrador" <?php echo ($lst_tipo == 'administrador') ? 'selected' : ''; ?>>Administrador</option>
@@ -121,7 +121,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // SI LA PAGINA SE LLAMA A SI MISMA
             </div>       
 
             <div class="form-group">
-                <label for="text_nombre">Nombre</label>
+                <label for="text_nombre">*Nombre</label>
                 <!-- Standard text field -->
                 <input type="text" id="text_nombre" name="text_nombre" maxlength="40" autocomplete="off" value="<?php echo htmlspecialchars($text_nombre); ?>" >
             </div>            

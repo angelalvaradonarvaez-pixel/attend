@@ -32,7 +32,7 @@ try {
 
 // -------------------------------------------------------------------------------------------
 if ($row) {  // REGISTRO EXISTE
-    $url = 'editar_patron.php?text_idpat=' . $row['idpat']."&mensaje=Registro encontrado.";
+    $url = 'editar_patron.php?text_idpat=' . $row['idpat'] . '&mensaje=Registro encontrado.';
     $url .= '&color=green';
     echo "<SCRIPT>window.location='$url';</SCRIPT>";
 } else {  // REGISTRO NO EXISTE

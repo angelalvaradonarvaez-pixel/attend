@@ -50,7 +50,7 @@ if ($dbconn) {
     }
 
     // 2. Fetch paginated records (assuming table 'Usuarios' with text fields: idusu & desusu)
-    $query = 'SELECT * FROM public."patrones" ORDER BY idpat DESC LIMIT $1 OFFSET $2';
+    $query = 'SELECT idpat,nombre,rfc,regpat FROM public."patrones" ORDER BY idpat DESC LIMIT $1 OFFSET $2';
     $result = @pg_query_params($dbconn, $query, array($limit, $offset));
 
     if ($result) {

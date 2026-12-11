@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
     <div class="steampunk-ledger">
         <form name='fsucursal' method="POST" action=''>            
             <div class="form-group">
-                <label for="text_usuario">USUARIO</label>
+                <label for="text_usuario">*Usuario</label>
                  <!-- Standard text field -->
                 <input type="text" id="text_usuario" name="text_usuario" maxlength="15" autocomplete="off" value="<?php echo $text_usuario; ?>" >
             </div>
@@ -77,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
             </div>
 
             <div class="form-group">
-                <label for="lsttipo">Tipo de usuario:</label>
+                <label for="lsttipo">*Tipo de usuario:</label>
                 <select id="lsttipo" name="lsttipo">
                     <option value="" disabled <?php echo ($lst_tipo == '') ? 'selected' : ''; ?>>-- Seleccione una opción --</option>
                     <option value="administrador" <?php echo ($lst_tipo == 'administrador') ? 'selected' : ''; ?>>Administrador</option>
@@ -86,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
             </div>       
        
             <div class="form-group">
-                <label for="text_nombre">Nombre</label>
+                <label for="text_nombre">*Nombre</label>
                 <!-- Standard text field -->
                 <input type="text" id="text_nombre" name="text_nombre" maxlength="40" autocomplete="off" value="<?php echo $text_nombre; ?>" >
             </div>

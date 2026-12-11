@@ -157,21 +157,21 @@ switch ($step) {
             </div>
            
             <div class="form-group">
-                <label for="text_razsoc">Razón Social</label>
+                <label for="text_razsoc">*Razón Social</label>
                 <input type="text" id="text_razsoc" name="text_razsoc" maxlength="80" autocomplete="off" value="<?php echo $text_razsoc; ?>" >
             </div>
 
             <div class="form-group">
-                <label for="text_nombre">Nombre</label>
+                <label for="text_nombre">*Nombre</label>
                 <input type="text" id="text_nombre" name="text_nombre" maxlength="80" autocomplete="off" value="<?php echo $text_nombre; ?>" >
             </div>
 
             <div class="form-group">
-                <label for="text_rfc">RFC</label>
+                <label for="text_rfc">*RFC</label>
                 <input type="text" id="text_rfc" name="text_rfc" maxlength="15" autocomplete="off"  style="text-transform: uppercase;" value="<?php echo $text_rfc; ?>" >
             </div>
             <div class="form-group">
-                <label for="text_regpat">Registro Patronal</label>
+                <label for="text_regpat">*Registro Patronal</label>
                 <input type="text" id="text_regpat" name="text_regpat" maxlength="15" autocomplete="off" style="text-transform: uppercase;" value="<?php echo $text_regpat; ?>" >
             </div>
 
@@ -207,7 +207,7 @@ switch ($step) {
             
 
             <div class="form-group">
-                <label for="text_dir">Dirección</label>
+                <label for="text_dir">*Dirección</label>
                 <input type="text" id="text_dir" name="text_dir" maxlength="80" autocomplete="off" value="<?php echo $text_dir; ?>" >
             </div>
             <div class="form-group">
@@ -219,7 +219,7 @@ switch ($step) {
                 <input type="text" id="text_tel2" name="text_tel2" maxlength="15" autocomplete="off" value="<?php echo $text_tel2; ?>" >
             </div> 
             <div class="form-group">
-                <label for="text_email">Correo electrónico</label>
+                <label for="text_email">*Correo electrónico</label>
                 <input type="text" id="text_email" name="text_email" maxlength="80" autocomplete="off" style="text-transform: lowercase;" value="<?php echo $text_email; ?>" >
             </div> 
 

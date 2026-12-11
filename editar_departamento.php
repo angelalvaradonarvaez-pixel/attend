@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // SI LA PAGINA SE LLAMA A SI MISMA
                 <input type="text" id="text_iddep" name="text_iddep" maxlength="20" readonly value="<?php echo htmlspecialchars($text_iddep); ?>" >
             </div>
             <div class="form-group">
-                <label for="text_desdep">Descripción</label>
+                <label for="text_desdep">*Descripción</label>
                 <!-- Standard text field -->
                 <input type="text" id="text_desdep" name="text_desdep" maxlength="40" autocomplete="off" value="<?php echo htmlspecialchars($text_desdep); ?>" >
             </div>            

@@ -23,7 +23,8 @@ $menu_data = [
         'subtopics' => [
             'Turnos',
             'Departamentos',
-            'Sucursales'
+            'Sucursales',
+            'Puestos'
         ]
     ],
     [

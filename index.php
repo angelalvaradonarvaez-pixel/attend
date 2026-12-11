@@ -45,8 +45,11 @@ require_once './menu_functions.php';
           <?php break; ?> 
           <?php case 'Sucursales': ?>
                 <?php echo " <script>document.location.href= './sucursales.php'; </script>"; ?>
-         <?php break;
-        } ?>    
+         <?php break; ?>
+          <?php case 'Puestos': ?>
+                <?php echo " <script>document.location.href= './puestos.php'; </script>"; ?>
+         <?php break; 
+               } ?>
      <?php break; ?>
 <?php case 'Directorios': ?>
         <?php switch ($subtema) {
