@@ -9,6 +9,7 @@ $txt_ape1 = '';
 $txt_ape2 = '';
 $txt_tel1 = '';
 $txt_tel2 = '';
+$txt_fecnac = '';
 $txt_dir = '';
 $txt_email = '';
 
@@ -28,12 +29,25 @@ $txt_puesto = '';
 
 $step = 1;
 
+// Just design on advanced stages of the form
+
+
+$pre_activo = '';
+$pre_fecha_ing = '';
+$pre_fecha_baj = '';
+
+$pre_sucursal = '';
+$pre_depto = '';
+$pre_puesto = '';
+$pre_turno = '';
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
     // Capture and sanitize inputs
     $txt_idemp = htmlspecialchars(trim($_POST['txt_idemp'] ?? ''));
     $txt_nombre = htmlspecialchars(trim($_POST['txt_nombre'] ?? ''));
     $txt_ape1 = htmlspecialchars(trim($_POST['txt_ape1'] ?? ''));
     $txt_ape2 = htmlspecialchars(trim($_POST['txt_ape2'] ?? ''));
+    $txt_fecnac = htmlspecialchars(trim($_POST['txt_fecnac'] ?? ''));
     $txt_tel1 = htmlspecialchars(trim($_POST['txt_tel1'] ?? ''));
     $txt_tel2 = htmlspecialchars(trim($_POST['txt_tel2'] ?? ''));
     $txt_dir = htmlspecialchars(trim($_POST['txt_dir'] ?? ''));
@@ -66,25 +80,53 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
             $message = '';
             $error_seccion1 = '';
 
-            $error_seccion1 .= valida_campo($txt_idemp, 'alfanumerico', 'ID', 'El');
-            $error_seccion1 .= valida_campo($txt_nombre, 'texto', 'Nombre del empleado', 'El');
-            $error_seccion1 .= valida_campo($txt_ape1, 'texto', 'Primer apellido', 'El');
-            $error_seccion1 .= valida_campo($txt_tel1, 'texto', 'Teléfono 1', 'El');
-            $error_seccion1 .= valida_campo($txt_dir, 'texto', 'Dirección', 'La');
-            $error_seccion1 .= valida_campo($txt_email, 'email', 'Correo electrónico', 'El');
+            $error_idemp = '';
+            $error_nombre = '';
+            $error_ape1 = '';           
+
+            $error_tel1 = '';
+            $error_dir = '';
+            $error_email = '';  
+
+
+            $error_idemp = valida_campo($txt_idemp, 'alfanumerico', 'ID', 'El');
+            $error_seccion1 .= $error_idemp;
+
+            $error_nombre = valida_campo($txt_nombre, 'texto', 'Nombre del empleado', 'El');
+            $error_seccion1 .= $error_nombre;
+
+            $error_ape1 = valida_campo($txt_ape1, 'texto', 'Primer apellido', 'El');
+            $error_seccion1 .= $error_ape1;
+
+            $error_fecnac = valida_campo($txt_fecnac, 'fecha', 'Fecha de nacimiento', 'La');
+            $error_seccion1 .= $error_fecnac;           
+
+            $error_tel1 = valida_campo($txt_tel1, 'texto', 'Teléfono 1', 'El');
+            $error_seccion1 .= $error_tel1;
+
+            $error_dir = valida_campo($txt_dir, 'texto', 'Dirección', 'La');
+            $error_seccion1 .= $error_dir;
+
+            $error_email = valida_campo($txt_email, 'email', 'Correo electrónico', 'El');
+            $error_seccion1 .= $error_email;
 
             if (empty($error_seccion1)) {
                 $error_seccion2 = '';
-                $error_seccion2 .= valida_campo($txt_nomcon, 'texto', 'Nombre del contacto', 'El');
-                $error_seccion2 .= valida_campo($txt_tel1con, 'texto', 'Teléfono 1 del contacto', 'El');
-                $error_seccion2 .= valida_campo($txt_parent, 'texto', 'Parentesco', 'El');
+                 $error_nomcon = valida_campo($txt_nomcon, 'texto', 'Nombre del contacto', 'El');
+                 $error_seccion2 .= $error_nomcon;
+
+                $error_tel1con = valida_campo($txt_tel1con, 'texto', 'Teléfono 1 del contacto', 'El');
+                $error_seccion2 .= $error_tel1con;
+
+                $error_parent = valida_campo($txt_parent, 'texto', 'Parentesco', 'El');
+                $error_seccion2 .= $error_parent;
                 if (empty($error_seccion2)) {
                     $error_seccion3 = '';
-                    $error_seccion3 .= valida_campo($txt_rfc, 'alfanumerico', 'RFC', 'El');
-                    $error_seccion3 .= valida_campo($txt_imss, 'alfanumerico', 'IMSS', 'El');
-                    $error_seccion3 .= valida_campo($lst_sucursal, 'texto', 'Sucursal', 'La');
-                    $error_seccion3 .= valida_campo($lst_depto, 'texto', 'Departamento', 'El');
-                    $error_seccion3 .= valida_campo($txt_puesto, 'texto', 'Puesto', 'El');
+                    $error_rfc = valida_campo($txt_rfc, 'alfanumerico', 'RFC', 'El');
+                    $error_seccion3 .= $error_rfc;
+                    $error_imss = valida_campo($txt_imss, 'alfanumerico', 'IMSS', 'El');
+                    $error_seccion3 .= $error_imss;
+
                     if (empty($error_seccion3)) {
                         $step = 4;  // Ir a grabar registro
                     } else {
@@ -106,6 +148,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
     $txt_nombre = trim($_REQUEST['txt_nombre'] ?? '');
     $txt_ape1 = trim($_REQUEST['txt_ape1'] ?? '');
     $txt_ape2 = trim($_REQUEST['txt_ape2'] ?? '');
+    $txt_fecnac = trim($_REQUEST['txt_fecnac'] ?? '');
     $txt_tel1 = trim($_REQUEST['txt_tel1'] ?? '');
     $txt_tel2 = trim($_REQUEST['txt_tel2'] ?? '');
     $txt_dir = trim($_REQUEST['txt_dir'] ?? '');
@@ -124,6 +167,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 
     $step = (int) ($_REQUEST['step'] ?? 1);
 
+    $error_idemp = '';
+    $error_nombre = '';
+    $error_ape1 = '';
+    $error_tel1 = '';
+    $error_fecnac = '';
+
+    $error_dir = '';
+    $error_email = '';      
+
+    
+    $error_rfc = '';
+    $error_imss = '';
+    
     if (isset($_REQUEST['mensaje'])) {
         $message = $_REQUEST['mensaje'];
     } else {
@@ -153,15 +209,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
        <?php
 switch ($step) {
     case 1:
-?>  <div class="steampunk-header">             
-            <div style="display: flex; gap: 10px;">
-                  <button type="submit" name="action" value="personal" class="section-btn" >Personal</button> 
-                  <button type="submit" name="action" value="contacto" class="steampunk-btn" >Contacto</button> 
-                  <button type="submit" name="action" value="empleo" class="steampunk-btn" >Empleo</button> 
-            </div>
-    </div>        
-            </br>
-           
+        ?> 
             <input type="hidden" name="step" value="1">
 
             <input type="hidden" name="txt_nomcon" value="<?php echo htmlspecialchars($txt_nomcon); ?>">
@@ -175,54 +223,99 @@ switch ($step) {
             <input type="hidden" name="lst_depto" value="<?php echo htmlspecialchars($lst_depto); ?>">
             <input type="hidden" name="txt_puesto" value="<?php echo htmlspecialchars($txt_puesto); ?>">
 
-            <div class="steampunk-body">   
+
+    <div class="steampunk-header">             
+            <div style="display: flex; gap: 10px;">
+                  <button type="submit" name="action" value="personal" class="section-btn" >Personal</button> 
+                  <button type="submit" name="action" value="contacto" class="steampunk-btn" >Contacto</button> 
+                  <button type="submit" name="action" value="empleo" class="steampunk-btn" >Empleo</button> 
+            </div>
+    </div>        
+            </br>           
+<div class="steampunk-body">   
 <table>
 <tbody>
     <tr>
           <td>
-            <div class="form-group">
-                <label for="txt_idemp">*ID</label>
-                <input type="text" id="txt_idemp" name="txt_idemp" maxlength="10" autocomplete="off" style="width: 200px; max-width: 50%;" value="<?php echo $txt_idemp; ?>" >
+            <div class="form-group">                
+                 <?php if (empty($error_idemp)) { ?>
+                        <label for="txt_idemp">*ID</label>
+                  <?php } else { ?>
+                        <label for="txt_idemp" class="red-text"><?php echo $error_idemp; ?></label>
+                  <?php } ?>
+                <input type="text" id="txt_idemp" name="txt_idemp" maxlength="10" autocomplete="off" style="width: 35%;" value="<?php echo $txt_idemp; ?>" >
             </div>
            
             <div class="form-group">
-                <label for="txt_nombre">*Nombre</label>
-                <input type="text" id="txt_nombre" name="txt_nombre" maxlength="80" autocomplete="off" style="width: 800px; max-width: 90%;" value="<?php echo $txt_nombre; ?>" >
+                 <?php if (empty($error_nombre)) { ?>
+                        <label for="txt_nombre">*Nombre</label>
+                  <?php } else { ?>
+                        <label for="txt_nombre" class="red-text"><?php echo $error_nombre; ?></label>
+                  <?php } ?>
+                <input type="text" id="txt_nombre" name="txt_nombre" maxlength="80" autocomplete="off" style="width: 90%; " value="<?php echo $txt_nombre; ?>" >
             </div>
 
             <div class="form-group">
-                <label for="txt_ape1">*1er Apellido </label>
-                <input type="text" id="txt_ape1" name="txt_ape1" maxlength="15" autocomplete="off" style="width: 400px; max-width: 50%;"value="<?php echo $txt_ape1; ?>" >
+                 <?php if (empty($error_ape1)) { ?>
+                        <label for="txt_ape1">*1er Apellido</label>
+                  <?php } else { ?>
+                        <label for="txt_ape1" class="red-text"><?php echo $error_ape1; ?></label>
+                  <?php } ?>
+                <input type="text" id="txt_ape1" name="txt_ape1" maxlength="15" autocomplete="off" style="width: 35%;"value="<?php echo $txt_ape1; ?>" >
             </div>
 
             <div class="form-group">
-                <label for="txt_ape2">2do Apellido </label>
-                <input type="text" id="txt_ape2" name="txt_ape2" maxlength="15" autocomplete="off" style="width: 400px; max-width: 50%;" value="<?php echo $txt_ape2; ?>" >
+                <label for="txt_ape2">2do Apellido</label>
+                <input type="text" id="txt_ape2" name="txt_ape2" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $txt_ape2; ?>" >
+            </div>
+
+            <div class="form-group">
+                  <label style="color: yellow;"><?php echo $txt_fecnac; ?></label>
+                  
+                  </br>
+                  <?php if (empty($error_fecnac)) { ?>
+                        <label for="txt_fecnac">*Fecha de nacimiento</label>
+                  <?php } else { ?>
+                        <label for="txt_fecnac" class="red-text"><?php echo $error_fecnac; ?></label>
+                  <?php } ?>
+                <input type="date" id="txt_fecnac" name="txt_fecnac" autocomplete="off" style="width: 30%;" value="<?php echo $txt_fecnac; ?>" >
             </div>
 
         </td>
         <td>
             <div class="form-group">
-                <label for="txt_tel1">*Teléfono 1</label>
-                <input type="text" id="txt_tel1" name="txt_tel1" maxlength="15" autocomplete="off" style="width: 200px; max-width: 50%;" value="<?php echo $txt_tel1; ?>" >
+                 <?php if (empty($error_tel1)) { ?>
+                        <label for="txt_tel1">*Teléfono 1</label>
+                  <?php } else { ?>
+                        <label for="txt_tel1" class="red-text"><?php echo $error_tel1; ?></label>
+                  <?php } ?>
+                 <input type="text" id="txt_tel1" name="txt_tel1" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $txt_tel1; ?>" >
             </div>
             <div class="form-group">
                 <label for="txt_tel2">Teléfono 2</label>
-                <input type="text" id="txt_tel2" name="txt_tel2" maxlength="15" autocomplete="off" style="width: 200px; max-width: 50%;" value="<?php echo $txt_tel2; ?>" >
+                <input type="text" id="txt_tel2" name="txt_tel2" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $txt_tel2; ?>" >
             </div> 
             <div class="form-group">
-                <label for="txt_dir">*Dirección</label>
-                <input type="text" id="txt_dir" name="txt_dir" maxlength="100" autocomplete="off" style="width: 800px; max-width: 90%;" value="<?php echo $txt_dir; ?>" >
+                 <?php if (empty($error_dir)) { ?>
+                        <label for="txt_dir">*Dirección</label>
+                  <?php } else { ?>
+                        <label for="txt_dir" class="red-text"><?php echo $error_dir; ?></label>
+                  <?php } ?>
+                 <input type="text" id="txt_dir" name="txt_dir" maxlength="100" autocomplete="off" style="width: 90%;" value="<?php echo $txt_dir; ?>" >
             </div> 
             <div class="form-group">
-                <label for="txt_email">*Correo electrónico</label>
-                <input type="text" id="txt_email" name="txt_email" maxlength="80" autocomplete="off" style="text-transform: lowercase; width: 800px; max-width: 90%;" value="<?php echo $txt_email; ?>" >
+                  <?php if (empty($error_email)) { ?>
+                        <label for="txt_email">*Correo electrónico</label>
+                  <?php } else { ?>
+                        <label for="txt_email" class="red-text"><?php echo $error_email; ?></label>
+                  <?php } ?>
+                  <input type="text" id="txt_email" name="txt_email" maxlength="80" autocomplete="off" style="text-transform: lowercase; width: 90%;" value="<?php echo $txt_email; ?>" >
             </div> 
         </td>
      </tr>
     </tbody>
    </table>
-       </div> <!-- Close steampunk-ledger -->
+</div> <!-- Close steampunk-body -->
        </br>
 
         <div class="steampunk-footer">   
@@ -231,18 +324,8 @@ switch ($step) {
                   <button type="submit" name="action" value="grabar" class="steampunk-btn" >Grabar</button>                   
             </div>            
         </div> <!-- Close steampunk-footer -->
-
      <?php break; ?>
     <?php case 2: ?>
-          <div class="steampunk-ledger">   
-            <div style="display: flex; gap: 10px;">
-                  <button type="submit" name="action" value="personal" class="section-btn" >Personal</button> 
-                  <button type="submit" name="action" value="contacto" class="steampunk-btn" >Contacto</button> 
-                  <button type="submit" name="action" value="empleo" class="steampunk-btn" >Empleo</button> 
-            </div>
-           </div>
-            </br>
-        <div class="steampunk-ledger">
             <input type="hidden" name="step" value="2">
 
             <input type="hidden" name="txt_idemp" value="<?php echo htmlspecialchars($txt_idemp); ?>">
@@ -251,6 +334,7 @@ switch ($step) {
             <input type="hidden" name="txt_ape2" value="<?php echo htmlspecialchars($txt_ape2); ?>">
             <input type="hidden" name="txt_tel1" value="<?php echo htmlspecialchars($txt_tel1); ?>">
             <input type="hidden" name="txt_tel2" value="<?php echo htmlspecialchars($txt_tel2); ?>">
+            <input type="hidden" name="txt_fecnac" value="<?php echo htmlspecialchars($txt_fecnac); ?>">
             <input type="hidden" name="txt_dir" value="<?php echo htmlspecialchars($txt_dir); ?>">
             <input type="hidden" name="txt_email" value="<?php echo htmlspecialchars($txt_email); ?>">
 
@@ -260,40 +344,59 @@ switch ($step) {
             <input type="hidden" name="lst_depto" value="<?php echo htmlspecialchars($lst_depto); ?>">
             <input type="hidden" name="txt_puesto" value="<?php echo htmlspecialchars($txt_puesto); ?>">            
 
-            <div class="form-group">
-                <label for="txt_nombre">*Nombre del contacto</label>
-                <input type="text" id="txt_nomcon" name="txt_nomcon" maxlength="80" autocomplete="off" value="<?php echo $txt_nomcon; ?>" >
-            </div>
-            <div class="form-group">
-                <label for="txt_tel1">*Teléfono 1</label>
-                <input type="text" id="txt_tel1con" name="txt_tel1con" maxlength="15" autocomplete="off" value="<?php echo $txt_tel1con; ?>" >
-            </div>
-            <div class="form-group">
-                <label for="txt_tel2con">Teléfono 2</label>
-                <input type="text" id="txt_tel2con" name="txt_tel2con" maxlength="15" autocomplete="off" value="<?php echo $txt_tel2con; ?>" >
-            </div> 
-            <div class="form-group">
-                <label for="txt_parent">*Parentesco</label>
-                <input type="text" id="txt_parent" name="txt_parent" maxlength="20" autocomplete="off" value="<?php echo $txt_parent; ?>" >
-            </div> 
 
-           <div style="display: flex; gap: 10px;">
-                  <button type="submit" name="action" value="cancelar" class="steampunk-btn" >Cancelar</button>                   
-                  <button type="submit" name="action" value="grabar" class="steampunk-btn" >Grabar</button>                   
-            </div>
-        </div> <!-- Close steampunk-ledger -->
-        <?php break; ?>
-    <?php case 3: ?>
-          <div class="steampunk-ledger">   
+    <div class="steampunk-header">             
             <div style="display: flex; gap: 10px;">
                   <button type="submit" name="action" value="personal" class="section-btn" >Personal</button> 
                   <button type="submit" name="action" value="contacto" class="steampunk-btn" >Contacto</button> 
                   <button type="submit" name="action" value="empleo" class="steampunk-btn" >Empleo</button> 
-            </div>            
-         </div>  
-            </br>
+            </div>
+    </div>        
 
-        <div class="steampunk-ledger">
+        </br>
+        <div class="steampunk-body" style="width: 40vw;">
+
+            <div class="form-group">                
+                  <?php if (empty($error_nomcon)) { ?>
+                        <label for="txt_nomcon">*Nombre del contacto</label>
+                  <?php } else { ?>
+                        <label for="txt_nomcon" class="red-text"><?php echo $error_nomcon; ?></label>
+                  <?php } ?>
+                <input type="text" id="txt_nomcon" name="txt_nomcon" maxlength="80" autocomplete="off" style="width: 90%;" value="<?php echo $txt_nomcon; ?>" >
+            </div>
+            <div class="form-group">
+                <?php if (empty($error_tel1con)) { ?>
+                        <label for="txt_tel1con">*Teléfono 1</label>
+                  <?php } else { ?>
+                        <label for="txt_tel1con" class="red-text"><?php echo $error_tel1con; ?></label>
+                  <?php } ?>
+                
+                <input type="text" id="txt_tel1con" name="txt_tel1con" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $txt_tel1con; ?>" >
+            </div>
+            <div class="form-group">
+                <label for="txt_tel2con">Teléfono 2</label>
+                <input type="text" id="txt_tel2con" name="txt_tel2con" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $txt_tel2con; ?>" >
+            </div> 
+            <div class="form-group">
+                <?php if (empty($error_parent)) { ?>
+                        <label for="txt_parent">*Parentesco</label>
+                  <?php } else { ?>
+                        <label for="txt_parent" class="red-text"><?php echo $error_parent; ?></label>
+                  <?php } ?>
+                <input type="text" id="txt_parent" name="txt_parent" maxlength="20" autocomplete="off" style="width: 35%;" value="<?php echo $txt_parent; ?>" >
+            </div> 
+        </div> <!-- Close steampunk-body -->    
+       </br>
+
+        <div class="steampunk-footer">   
+            <div style="display: flex; gap: 10px;">
+                  <button type="submit" name="action" value="cancelar" class="steampunk-btn" >Cancelar</button>                   
+                  <button type="submit" name="action" value="grabar" class="steampunk-btn" >Grabar</button>                   
+            </div>            
+        </div> <!-- Close steampunk-footer -->
+        
+        <?php break; ?>
+    <?php case 3: ?>
             <input type="hidden" name="step" value="3">
 
             <input type="hidden" name="txt_idemp" value="<?php echo htmlspecialchars($txt_idemp); ?>">
@@ -302,6 +405,7 @@ switch ($step) {
             <input type="hidden" name="txt_ape2" value="<?php echo htmlspecialchars($txt_ape2); ?>">
             <input type="hidden" name="txt_tel1" value="<?php echo htmlspecialchars($txt_tel1); ?>">
             <input type="hidden" name="txt_tel2" value="<?php echo htmlspecialchars($txt_tel2); ?>">
+            <input type="hidden" name="txt_fecnac" value="<?php echo htmlspecialchars($txt_fecnac); ?>">
             <input type="hidden" name="txt_dir" value="<?php echo htmlspecialchars($txt_dir); ?>">
             <input type="hidden" name="txt_email" value="<?php echo htmlspecialchars($txt_email); ?>">
 
@@ -310,20 +414,85 @@ switch ($step) {
             <input type="hidden" name="txt_tel2con" value="<?php echo htmlspecialchars($txt_tel2con); ?>">
             <input type="hidden" name="txt_parent" value="<?php echo htmlspecialchars($txt_parent); ?>">
 
+        <div class="steampunk-header">             
+            <div style="display: flex; gap: 10px;">
+                  <button type="submit" name="action" value="personal" class="section-btn" >Personal</button> 
+                  <button type="submit" name="action" value="contacto" class="steampunk-btn" >Contacto</button> 
+                  <button type="submit" name="action" value="empleo" class="steampunk-btn" >Empleo</button> 
+            </div>
+        </div>        
+            </br>
+
+        <div class="steampunk-body">
+<table>
+<tbody>
+    <tr>
+          <td>
+
             <div class="form-group">
-                <label for="txt_rfc">*RFC</label>
-                <input type="text" id="txt_rfc" name="txt_rfc" maxlength="15" autocomplete="off" style="text-transform: uppercase;" value="<?php echo $txt_rfc; ?>" >
+                <label for="pre_activo">Activo </label>
+                <input type="text" id="pre_activo" name="pre_activo" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $pre_activo; ?>" >
+            </div>
+
+            <div class="form-group">
+                <label for="pre_fecha_ing">*Fecha de ingreso </label>
+                <input type="text" id="pre_fecha_ing" name="pre_fecha_ing" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $pre_fecha_ing; ?>" >
+            </div>
+
+            <div class="form-group">
+                <label for="pre_fecha_baj">*Fecha de baja </label>
+                <input type="text" id="pre_fecha_baj" name="pre_fecha_baj" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $pre_fecha_baj; ?>" >
+            </div>
+
+            <div class="form-group">                
+                <?php if (empty($error_rfc)) { ?>
+                        <label for="txt_rfc">*RFC</label>
+                  <?php } else { ?>
+                        <label for="txt_rfc" class="red-text"><?php echo $error_rfc; ?></label>
+                  <?php } ?>
+                <input type="text" id="txt_rfc" name="txt_rfc" maxlength="15" autocomplete="off" style="text-transform: uppercase; width: 35%;" value="<?php echo $txt_rfc; ?>" >
+            </div>
+            <div class="form-group">                
+                <?php if (empty($error_imss)) { ?>
+                        <label for="txt_imss">*IMSS</label>
+                  <?php } else { ?>
+                        <label for="txt_imss" class="red-text"><?php echo $error_imss; ?></label>
+                  <?php } ?>
+                <input type="text" id="txt_imss" name="txt_imss" maxlength="20" autocomplete="off" style="text-transform: uppercase; width: 35%;" value="<?php echo $txt_imss; ?>" >
+            </div>  
+        </td>       
+         <td>
+            <div class="form-group">
+                <label for="pre_sucursal">Sucursal </label>
+                <input type="text" id="pre_sucursal" name="pre_sucursal" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $pre_sucursal; ?>" >
             </div>
             <div class="form-group">
-                <label for="txt_imss">*IMSS</label>
-                <input type="text" id="txt_imss" name="txt_imss" maxlength="20" autocomplete="off" style="text-transform: uppercase;" value="<?php echo $txt_imss; ?>" >
-            </div>  
+                <label for="pre_depto">Departamento </label>
+                <input type="text" id="pre_depto" name="pre_depto" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $pre_depto; ?>" >
+            </div>
+            <div class="form-group">
+                <label for="pre_puesto">Puesto </label>
+                <input type="text" id="pre_puesto" name="pre_puesto" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $pre_puesto; ?>" >
+            </div>
+            <div class="form-group">
+                <label for="pre_turno">Turno </label>
+                <input type="text" id="pre_turno" name="pre_turno" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $pre_turno; ?>" >
+            </div>      
+         </td>  
+    </tr>
+</tbody>
+</table>
 
-           <div style="display: flex; gap: 10px;">
+        </div> <!-- Close steampunk-body -->
+        </br>
+
+        <div class="steampunk-footer">   
+            <div style="display: flex; gap: 10px;">
                   <button type="submit" name="action" value="cancelar" class="steampunk-btn" >Cancelar</button>                   
                   <button type="submit" name="action" value="grabar" class="steampunk-btn" >Grabar</button>                   
-            </div>
-        </div> <!-- Close steampunk-ledger -->
+            </div>            
+        </div> <!-- Close steampunk-footer -->
+  
         <?php break; ?>
  <?php case 4: ?>               
        <?php
@@ -351,13 +520,6 @@ switch ($step) {
 ?>    
 <?php break; ?>
 <?php } // End switch ?>
-
-<!--     Mensaje de validación al pie de la página si existe -->
-        <?php if (!empty($message)): ?>
-            <div class="ledger-response">     
-                <?php echo $message; ?>
-            </div>
-        <?php endif; ?>   
 
 </form> <!-- Close form -->
 </div> <!-- Close container -->        

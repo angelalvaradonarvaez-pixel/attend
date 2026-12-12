@@ -23,6 +23,16 @@ function valida_campo(string $text, string $tipo, string $nombre_campo, string $
                 $message_error = '<br> Especifique ' . strtolower($pronombre) . ' ' . $nombre_campo . '.';
             }
             break;
+        case 'fecha':
+            if (empty($text)) {
+                $message_error = '<br> Especifique ' . strtolower($pronombre) . ' ' . $nombre_campo . '.';
+            } else {
+                $d = DateTime::createFromFormat('Y-m-d', $text);
+                if (!($d && $d->format('Y-m-d') === $text)) {
+                    $message_error = '<br> ' . $pronombre . ' ' . strtolower($nombre_campo) . ' tiene formato inválido. Use AAAA-MM-DD.';
+                }
+            }
+            break;
         case 'password':
             if (empty($text)) {
                 $message_error = '<br> Especifique ' . strtolower($pronombre) . ' ' . $nombre_campo . '.';
