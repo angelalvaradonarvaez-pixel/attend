@@ -1,33 +1,47 @@
 <?php
 require_once './funciones_generales.php';
 // Initialize variables for feedback message
-$text_idsuc = '';
-$text_dessuc = '';
+$txt_idsuc = '';
+$txt_dessuc = '';
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
     // Capture and sanitize inputs
-    $text_idsuc = htmlspecialchars(trim($_POST['text_idsuc'] ?? ''));
-    $text_dessuc = htmlspecialchars(trim($_POST['text_dessuc'] ?? ''));
-    // Validate fields
-    $message = '';
-    $message .= valida_campo($text_idsuc, 'alfanumerico', 'ID','El');
-    $message .= valida_campo($text_dessuc, 'texto', 'Descripción','La');
-    if (empty($message)) {
-        $url = 'graba_sucursal.php?text_idsuc=' . $_POST['text_idsuc'];
-        $url .= '&text_dessuc=' . $_POST['text_dessuc'];
-        echo "<SCRIPT>window.location='$url';</SCRIPT>";
-    } else {
-        $text_idsuc = strtoupper(trim($_REQUEST['text_idsuc']));
-        $text_dessuc = trim($_REQUEST['text_dessuc']);
+    $txt_idsuc = htmlspecialchars(trim($_POST['txt_idsuc'] ?? ''));
+    $txt_dessuc = htmlspecialchars(trim($_POST['txt_dessuc'] ?? ''));
+
+    if (isset($_POST['action'])) {
+        $clicked_button = $_POST['action'];
+        if ($clicked_button === 'cancelar') {
+            $url = 'sucursales.php';
+            echo "<SCRIPT>window.location='$url';</SCRIPT>";
+        } elseif ($clicked_button === 'grabar') {
+            $error_seccion1 = '';
+            $error_idsuc = '';
+            $error_dessuc = '';
+
+            $error_idsuc = valida_campo($txt_idsuc, 'alfanumerico', 'ID', 'El');
+            $error_seccion1 .= $error_idsuc;
+
+            $error_dessuc = valida_campo($txt_dessuc, 'texto', 'Descripción', 'La');
+            $error_seccion1 .= $error_dessuc;
+
+            if (empty($error_seccion1)) {
+                $step = 2;  // Ir a grabar registro
+            } else {
+                $step = 1;
+            }
+        }
     }
 } else {  // GET request, initialize form fields with request parameters if available
-    $text_idsuc = strtoupper(trim($_REQUEST['text_idsuc'] ?? ''));
-    $text_dessuc = trim($_REQUEST['text_dessuc'] ?? '');
-    if (isset($_REQUEST['mensaje'])) {
-        $message = $_REQUEST['mensaje'];
-    } else {
-        $message = '';
-    }
+    $txt_idsuc = strtoupper(trim($_REQUEST['txt_idsuc'] ?? ''));
+    $txt_dessuc = trim($_REQUEST['txt_dessuc'] ?? '');
+
+    $step = (int) ($_REQUEST['step'] ?? 1);
+
+    $error_idsuc =  htmlspecialchars($_REQUEST['error_idsuc'] ?? '');
+    $error_dessuc = '';
 }
+// >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -43,30 +57,55 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 
   <body>
     <h1>Agregar sucursal</h1>
-    <div class="steampunk-ledger">
-        <form name='fsucursal' method="POST" action=''>            
-            <div class="form-group">
-                <label for="text_idsuc">*ID</label>
-                 <!-- Standard text field -->
-                <input type="text" id="text_idsuc" name="text_idsuc" maxlength="20" autocomplete="off" value="<?php echo $text_idsuc; ?>" >
-            </div>
-            <div class="form-group">
-                <label for="text_dessuc">*Descripción</label>
-                <!-- Standard text field -->
-                <input type="text" id="text_dessuc" name="text_dessuc" maxlength="40" autocomplete="off" value="<?php echo $text_dessuc; ?>" >
-            </div>
-            <div style="display: flex; gap: 10px;">
+  <?php
+switch ($step) {
+    case 1:
+?>   
+<form name='fsucursal' method="POST" action=''>
+<div class="steampunk-body" style="width: 40vw;">  
+     <table>
+         <tbody>
+             <tr>
+                <td>        
+                    <div class="form-group">                
+                         <?php if (empty($error_idsuc)) { ?>
+                                   <label for="txt_idsuc">*ID</label>
+                          <?php } else { ?>
+                                   <label for="txt_idsuc" class="red-text"><?php echo $error_idsuc; ?></label>
+                          <?php } ?>
+                         <input type="text" id="txt_idsuc" name="txt_idsuc" maxlength="3" autocomplete="off" style="width: 10%;" value="<?php echo $txt_idsuc; ?>" >
+                    </div>
 
-                  <input value='Cancelar' onclick="regresar('sucursal')" type='button' class="steampunk-btn"> 
-                  <button type="submit" class="steampunk-btn" >Grabar</button> 
-            </div>
-        </form>
-<!--     Mensaje de validación al pie de la página si existe -->
-        <?php if (!empty($message)): ?>
-            <div class="ledger-response">
-                <?php echo $message; ?>
-            </div>
-        <?php endif; ?>
-    </div>
+                    <div class="form-group">
+                         <?php if (empty($error_dessuc)) { ?>
+                                   <label for="txt_dessuc">*Descripción</label>
+                          <?php } else { ?>
+                                   <label for="txt_dessuc" class="red-text"><?php echo $error_dessuc; ?></label>
+                          <?php } ?>
+                          <!-- Standard text field -->
+                          <input type="text" id="txt_dessuc" name="txt_dessuc" maxlength="40" autocomplete="off" style="width: 50%;" value="<?php echo $txt_dessuc; ?>" >
+                    </div>
+                </td>
+              </tr>
+          </tbody>
+      </table>
+</div> <!-- Close steampunk-body -->
+ </br>
+        <div class="steampunk-footer">   
+            <div style="display: flex; gap: 10px;">
+                  <button type="submit" name="action" value="cancelar" class="steampunk-btn" >Cancelar</button>                   
+                  <button type="submit" name="action" value="grabar" class="steampunk-btn" >Grabar</button>                   
+            </div>            
+        </div> <!-- Close steampunk-footer -->
+</form>
+<?php break; ?>
+<?php case 2: ?>               
+<?php
+        $url = 'graba_sucursal.php?txt_idsuc=' . $_POST['txt_idsuc'];
+        $url .= '&txt_dessuc=' . $_POST['txt_dessuc'];
+        echo "<SCRIPT>window.location='$url';</SCRIPT>";
+?>    
+<?php break; ?>
+<?php } // End switch ?>
 </body>
 </html>

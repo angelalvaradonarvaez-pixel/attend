@@ -50,7 +50,7 @@ if ($dbconn) {
     }
 
     // 2. Fetch paginated records (assuming table 'empleados' with text fields: idemp & nombre)
-    $query = 'SELECT idemp,nombre,ape1,ape2,activo,sucursal FROM public."empleados" ORDER BY idemp DESC LIMIT $1 OFFSET $2';
+    $query = 'SELECT idemp,nombre,ape1,ape2,activo FROM public."empleados" ORDER BY idemp DESC LIMIT $1 OFFSET $2';
     $result = @pg_query_params($dbconn, $query, array($limit, $offset));
 
     if ($result) {

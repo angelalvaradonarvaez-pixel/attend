@@ -10,6 +10,8 @@ $txt_ape2 = '';
 $txt_tel1 = '';
 $txt_tel2 = '';
 $txt_fecnac = '';
+$txt_fecing = '';
+$txt_fecbaj = '';
 $txt_dir = '';
 $txt_email = '';
 
@@ -20,7 +22,7 @@ $txt_tel2con = '';
 $txt_parent = '';
 
 // Empleo
-// $txt_activo = '';
+$rad_activo = 'no';
 $txt_rfc = '';
 $txt_imss = '';
 $lst_sucursal = '';
@@ -30,11 +32,6 @@ $txt_puesto = '';
 $step = 1;
 
 // Just design on advanced stages of the form
-
-
-$pre_activo = '';
-$pre_fecha_ing = '';
-$pre_fecha_baj = '';
 
 $pre_sucursal = '';
 $pre_depto = '';
@@ -48,6 +45,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
     $txt_ape1 = htmlspecialchars(trim($_POST['txt_ape1'] ?? ''));
     $txt_ape2 = htmlspecialchars(trim($_POST['txt_ape2'] ?? ''));
     $txt_fecnac = htmlspecialchars(trim($_POST['txt_fecnac'] ?? ''));
+    $txt_fecing = htmlspecialchars(trim($_POST['txt_fecing'] ?? ''));
+    $txt_fecbaj = htmlspecialchars(trim($_POST['txt_fecbaj'] ?? ''));
     $txt_tel1 = htmlspecialchars(trim($_POST['txt_tel1'] ?? ''));
     $txt_tel2 = htmlspecialchars(trim($_POST['txt_tel2'] ?? ''));
     $txt_dir = htmlspecialchars(trim($_POST['txt_dir'] ?? ''));
@@ -58,6 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
     $txt_tel2con = htmlspecialchars(trim($_POST['txt_tel2con'] ?? ''));
     $txt_parent = htmlspecialchars(trim($_POST['txt_parent'] ?? ''));
 
+    $rad_activo = htmlspecialchars(trim($_POST['rad_activo'] ?? 'no'));
     $txt_rfc = htmlspecialchars(trim($_POST['txt_rfc'] ?? ''));
     $txt_imss = htmlspecialchars(trim($_POST['txt_imss'] ?? ''));
     $lst_sucursal = htmlspecialchars(trim($_POST['lst_sucursal'] ?? ''));
@@ -76,18 +76,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
             $url = 'empleados.php';
             echo "<SCRIPT>window.location='$url';</SCRIPT>";
         } elseif ($clicked_button === 'grabar') {
-            // Validate fields
-            $message = '';
+            // Validate fields           
             $error_seccion1 = '';
 
             $error_idemp = '';
             $error_nombre = '';
-            $error_ape1 = '';           
+            $error_ape1 = '';
 
             $error_tel1 = '';
             $error_dir = '';
-            $error_email = '';  
-
+            $error_email = '';
 
             $error_idemp = valida_campo($txt_idemp, 'alfanumerico', 'ID', 'El');
             $error_seccion1 .= $error_idemp;
@@ -99,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
             $error_seccion1 .= $error_ape1;
 
             $error_fecnac = valida_campo($txt_fecnac, 'fecha', 'Fecha de nacimiento', 'La');
-            $error_seccion1 .= $error_fecnac;           
+            $error_seccion1 .= $error_fecnac;
 
             $error_tel1 = valida_campo($txt_tel1, 'texto', 'Teléfono 1', 'El');
             $error_seccion1 .= $error_tel1;
@@ -112,8 +110,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 
             if (empty($error_seccion1)) {
                 $error_seccion2 = '';
-                 $error_nomcon = valida_campo($txt_nomcon, 'texto', 'Nombre del contacto', 'El');
-                 $error_seccion2 .= $error_nomcon;
+                $error_nomcon = valida_campo($txt_nomcon, 'texto', 'Nombre del contacto', 'El');
+                $error_seccion2 .= $error_nomcon;
 
                 $error_tel1con = valida_campo($txt_tel1con, 'texto', 'Teléfono 1 del contacto', 'El');
                 $error_seccion2 .= $error_tel1con;
@@ -122,6 +120,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
                 $error_seccion2 .= $error_parent;
                 if (empty($error_seccion2)) {
                     $error_seccion3 = '';
+
+                    $error_fecing = valida_campo($txt_fecing, 'fecha', 'Fecha de ingreso', 'La');
+                    $error_seccion3 .= $error_fecing;
+
+                    $error_fecbaj = valida_campo($txt_fecbaj, 'fecha', 'Fecha de baja', 'La');
+                    $error_seccion3 .= $error_fecbaj;
+
                     $error_rfc = valida_campo($txt_rfc, 'alfanumerico', 'RFC', 'El');
                     $error_seccion3 .= $error_rfc;
                     $error_imss = valida_campo($txt_imss, 'alfanumerico', 'IMSS', 'El');
@@ -129,16 +134,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 
                     if (empty($error_seccion3)) {
                         $step = 4;  // Ir a grabar registro
-                    } else {
-                        $message = $error_seccion3;
+                    } else {                       
                         $step = 3;
                     }
                 } else {
-                    $message = $error_seccion2;
                     $step = 2;
                 }
             } else {
-                $message = $error_seccion1;
                 $step = 1;
             }
         }
@@ -159,6 +161,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
     $txt_tel2con = trim($_REQUEST['txt_tel2con'] ?? '');
     $txt_parent = trim($_REQUEST['txt_parent'] ?? '');
 
+    $rad_activo = trim($_REQUEST['rad_activo'] ?? 'no');
+    $txt_fecing = trim($_REQUEST['txt_fecing'] ?? '');
+    $txt_fecbaj = trim($_REQUEST['txt_fecbaj'] ?? '');
     $txt_rfc = trim($_REQUEST['txt_rfc'] ?? '');
     $txt_imss = trim($_REQUEST['txt_imss'] ?? '');
     $lst_sucursal = trim($_REQUEST['lst_sucursal'] ?? '');
@@ -172,19 +177,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
     $error_ape1 = '';
     $error_tel1 = '';
     $error_fecnac = '';
+    $error_fecing = '';
+    $error_fecbaj = '';
 
     $error_dir = '';
-    $error_email = '';      
+    $error_email = '';
 
-    
     $error_rfc = '';
     $error_imss = '';
-    
-    if (isset($_REQUEST['mensaje'])) {
-        $message = $_REQUEST['mensaje'];
-    } else {
-        $message = '';
-    }
 }
 
 ?>
@@ -217,6 +217,8 @@ switch ($step) {
             <input type="hidden" name="txt_tel2con" value="<?php echo htmlspecialchars($txt_tel2con); ?>">
             <input type="hidden" name="txt_parent" value="<?php echo htmlspecialchars($txt_parent); ?>">
 
+            <input type="hidden" name="rad_activo" value="<?php echo htmlspecialchars($rad_activo); ?>">            
+            <input type="hidden" name="txt_fecing" value="<?php echo htmlspecialchars($txt_fecing); ?>">
             <input type="hidden" name="txt_rfc" value="<?php echo htmlspecialchars($txt_rfc); ?>">
             <input type="hidden" name="txt_imss" value="<?php echo htmlspecialchars($txt_imss); ?>">
             <input type="hidden" name="lst_sucursal" value="<?php echo htmlspecialchars($lst_sucursal); ?>">
@@ -270,9 +272,6 @@ switch ($step) {
             </div>
 
             <div class="form-group">
-                  <label style="color: yellow;"><?php echo $txt_fecnac; ?></label>
-                  
-                  </br>
                   <?php if (empty($error_fecnac)) { ?>
                         <label for="txt_fecnac">*Fecha de nacimiento</label>
                   <?php } else { ?>
@@ -338,7 +337,10 @@ switch ($step) {
             <input type="hidden" name="txt_dir" value="<?php echo htmlspecialchars($txt_dir); ?>">
             <input type="hidden" name="txt_email" value="<?php echo htmlspecialchars($txt_email); ?>">
 
-           <input type="hidden" name="txt_rfc" value="<?php echo htmlspecialchars($txt_rfc); ?>">
+            <input type="hidden" name="rad_activo" value="<?php echo htmlspecialchars($rad_activo); ?>">
+            <input type="hidden" name="txt_fecing" value="<?php echo htmlspecialchars($txt_fecing); ?>">
+            <input type="hidden" name="txt_fecbaj" value="<?php echo htmlspecialchars($txt_fecbaj); ?>">
+            <input type="hidden" name="txt_rfc" value="<?php echo htmlspecialchars($txt_rfc); ?>">
             <input type="hidden" name="txt_imss" value="<?php echo htmlspecialchars($txt_imss); ?>">
             <input type="hidden" name="lst_sucursal" value="<?php echo htmlspecialchars($lst_sucursal); ?>">
             <input type="hidden" name="lst_depto" value="<?php echo htmlspecialchars($lst_depto); ?>">
@@ -347,8 +349,8 @@ switch ($step) {
 
     <div class="steampunk-header">             
             <div style="display: flex; gap: 10px;">
-                  <button type="submit" name="action" value="personal" class="section-btn" >Personal</button> 
-                  <button type="submit" name="action" value="contacto" class="steampunk-btn" >Contacto</button> 
+                  <button type="submit" name="action" value="personal" class="steampunk-btn" >Personal</button> 
+                  <button type="submit" name="action" value="contacto" class="section-btn" >Contacto</button> 
                   <button type="submit" name="action" value="empleo" class="steampunk-btn" >Empleo</button> 
             </div>
     </div>        
@@ -416,9 +418,9 @@ switch ($step) {
 
         <div class="steampunk-header">             
             <div style="display: flex; gap: 10px;">
-                  <button type="submit" name="action" value="personal" class="section-btn" >Personal</button> 
+                  <button type="submit" name="action" value="personal" class="steampunk-btn" >Personal</button> 
                   <button type="submit" name="action" value="contacto" class="steampunk-btn" >Contacto</button> 
-                  <button type="submit" name="action" value="empleo" class="steampunk-btn" >Empleo</button> 
+                  <button type="submit" name="action" value="empleo" class="section-btn" >Empleo</button> 
             </div>
         </div>        
             </br>
@@ -427,21 +429,37 @@ switch ($step) {
 <table>
 <tbody>
     <tr>
-          <td>
-
+          <td>              
+              <div class="choice-row">   
+                <span class="choice-label">Activo</span>
+                <div class="options">
+                    <label>
+                          <input type="radio" id="rad_activo" name="rad_activo" value="si" <?php if ($rad_activo == 'si') echo 'checked'; ?>> 
+                            Si
+                    </label>           
+                    <label>
+                           <input type="radio" id="rad_activo" name="rad_activo" value="no" <?php if ($rad_activo == 'no') echo 'checked'; ?>> 
+                            No
+                    </label>
+                </div>
+            </div> <!-- choice-row -->
+            
             <div class="form-group">
-                <label for="pre_activo">Activo </label>
-                <input type="text" id="pre_activo" name="pre_activo" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $pre_activo; ?>" >
+                  <?php if (empty($error_fecing)) { ?>
+                        <label for="txt_fecing">*Fecha de ingreso</label>
+                  <?php } else { ?>
+                        <label for="txt_fecing" class="red-text"><?php echo $error_fecing; ?></label>
+                  <?php } ?>
+                <input type="date" id="txt_fecing" name="txt_fecing" autocomplete="off" style="width: 30%;" value="<?php echo $txt_fecing; ?>" >
             </div>
-
+            
             <div class="form-group">
-                <label for="pre_fecha_ing">*Fecha de ingreso </label>
-                <input type="text" id="pre_fecha_ing" name="pre_fecha_ing" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $pre_fecha_ing; ?>" >
-            </div>
-
-            <div class="form-group">
-                <label for="pre_fecha_baj">*Fecha de baja </label>
-                <input type="text" id="pre_fecha_baj" name="pre_fecha_baj" maxlength="15" autocomplete="off" style="width: 35%;" value="<?php echo $pre_fecha_baj; ?>" >
+                  <?php if (empty($error_fecbaj)) { ?>
+                        <label for="txt_fecbaj">*Fecha de baja</label>
+                  <?php } else { ?>
+                        <label for="txt_fecbaj" class="red-text"><?php echo $error_fecbaj; ?></label>
+                  <?php } ?>
+                <input type="date" id="txt_fecbaj" name="txt_fecbaj" autocomplete="off" style="width: 30%;" value="<?php echo $txt_fecbaj; ?>" >
             </div>
 
             <div class="form-group">                

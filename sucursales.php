@@ -37,7 +37,7 @@ $db_error = '';
 
 if ($dbconn) {
     // 1. Get total record count for pagination math
-    $count_result = @pg_query($dbconn, 'SELECT COUNT(*) FROM public."Sucursales"');
+    $count_result = @pg_query($dbconn, 'SELECT COUNT(*) FROM public."sucursales"');
     if ($count_result) {
         $total_rows = (int) pg_fetch_result($count_result, 0, 0);
         $total_pages = max(1, ceil($total_rows / $limit));
@@ -50,7 +50,7 @@ if ($dbconn) {
     }
 
     // 2. Fetch paginated records (assuming table 'Sucursales' with text fields: dessuc & idsuc)
-    $query = 'SELECT   idsuc, dessuc FROM public."Sucursales" ORDER BY idsuc DESC LIMIT $1 OFFSET $2';
+    $query = 'SELECT   idsuc, dessuc FROM public."sucursales" ORDER BY idsuc DESC LIMIT $1 OFFSET $2';
     $result = @pg_query_params($dbconn, $query, array($limit, $offset));
 
     if ($result) {
