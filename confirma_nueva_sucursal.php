@@ -39,19 +39,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 <h1>Sucursal agregada</h1>
 <div class="form-container">    
     <form name='fsucursal' method="POST" action=''>     
-        <div class="steampunk-ledger"> 
+        <div class="steampunk-body" style="width: 40vw;"> 
            <span class="label-primary">ID:</span>
            <span class="label-accent"><?php echo $txt_idsuc; ?></span>
            </br>
            <span class="label-primary">Descripción:</span>
            <span class="label-accent"><?php echo $txt_dessuc ?></span>
+        </div> <!-- Close steampunk-ledger -->
            </br>
+        <div class="steampunk-footer">    
             <div style="display: flex; gap: 10px;">
                  <button type="submit" name="action" value="agregar" class="steampunk-btn" >Agregar</button>                   
                  <button type="submit" name="action" value="sucursales" class="steampunk-btn" >Sucursales</button>                   
                  <button type="submit" name="action" value="menu" class="steampunk-btn" >Menu</button>                   
             </div>
-        </div> <!-- Close steampunk-ledger -->
+        </div> <!-- Close steampunk-footer -->  
     </form>
 </div> <!-- Close container -->
 </body>

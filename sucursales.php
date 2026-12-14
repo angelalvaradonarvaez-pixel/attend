@@ -81,7 +81,7 @@ if ($dbconn) {
 <body>
 
     <h1>Sucursales</h1>
-     <?php echo sucursales_steampunk_menu($menu_abc); ?>
+     <?php echo sucursales_steampunk_menu($menu_abc, $limit, $page); ?>
      <br>
     <div class="steampunk-container">
         <?php if (!empty($db_error)): ?>
@@ -115,8 +115,15 @@ if ($dbconn) {
             <tbody>
                 <?php if (!empty($records)): ?>
                     <?php foreach ($records as $row): ?>
-                        <tr>                            
-                            <td><input value='-' alt='Borrar' onclick='confirma_borrado("<?php echo $row['idsuc']; ?>","sucursal")' type='button' ></td>   
+                        <tr> 
+                             <?php
+                             $url = 'borra_sucursal.php?idsuc=' . $row['idsuc'] ;
+                             $url .= '&dessuc=' . $row['dessuc'];
+                             $url .= '&limit=' . $limit;
+                             $url .= '&page=' . $page;
+                             ?>
+
+                             <td><input value='-' alt='Borrar' onclick="window.location.href='<?php echo $url; ?>'"  type='button' ></td>                            
                             <td><a href='editar_sucursal.php?idsuc=<?php echo $row['idsuc']; ?>'><?php echo htmlspecialchars($row['idsuc']); ?></a></td>                                          
                             <td><?php echo htmlspecialchars($row['dessuc']); ?></td>
                         </tr>

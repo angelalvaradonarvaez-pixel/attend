@@ -31,7 +31,7 @@ function render_steampunk_menu($menu_data)
     return ob_get_clean();
 }
 
-function sucursales_steampunk_menu($menu)
+function sucursales_steampunk_menu($menu, $limit, $page)
 {
     ob_start();
     ?>
@@ -41,13 +41,16 @@ function sucursales_steampunk_menu($menu)
                 <li class="menu-item">
    <?php switch ($topic['title']) {
             case 'Menu': ?>
-         <a href="index.php?topic=<?php echo htmlspecialchars($topic['title']); ?>" class="menu-link">
+         <a href="index.php" class="menu-link">
     <?php break; ?>
         <?php case 'Agregar': ?>
-         <a href="agregar_sucursal.php?topic=<?php echo htmlspecialchars($topic['title']); ?>" class="menu-link">
+        <?php     $url = 'agregar_sucursal.php?limit=' . $limit;
+            $url .= '&page=' . $page;
+        ?>
+         <a href="<?php echo $url; ?>" class="menu-link">
     <?php break; ?>
         <?php case 'Buscar': ?>
-         <a href="prepara_busqueda_sucursal.php?topic=<?php echo htmlspecialchars($topic['title']); ?>" class="menu-link">
+         <a href="prepara_busqueda_sucursal.php" class="menu-link">
     <?php break; ?>
    
     <?php } ?>

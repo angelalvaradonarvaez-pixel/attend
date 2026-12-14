@@ -4,15 +4,20 @@ require_once './funciones_generales.php';
 $txt_idsuc = '';
 $txt_dessuc = '';
 
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
     // Capture and sanitize inputs
     $txt_idsuc = htmlspecialchars(trim($_POST['txt_idsuc'] ?? ''));
     $txt_dessuc = htmlspecialchars(trim($_POST['txt_dessuc'] ?? ''));
+$limit = trim($_REQUEST['limit'] ?? '');
+$page = trim($_REQUEST['page'] ?? '');  
+
 
     if (isset($_POST['action'])) {
         $clicked_button = $_POST['action'];
         if ($clicked_button === 'cancelar') {
             $url = 'sucursales.php';
+            $url .= '?limit=' . $limit . '&page=' . $page;
             echo "<SCRIPT>window.location='$url';</SCRIPT>";
         } elseif ($clicked_button === 'grabar') {
             $error_seccion1 = '';
@@ -35,6 +40,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 } else {  // GET request, initialize form fields with request parameters if available
     $txt_idsuc = strtoupper(trim($_REQUEST['txt_idsuc'] ?? ''));
     $txt_dessuc = trim($_REQUEST['txt_dessuc'] ?? '');
+  
+    $limit = trim($_REQUEST['limit'] ?? '');
+    $page = trim($_REQUEST['page'] ?? '');  
 
     $step = (int) ($_REQUEST['step'] ?? 1);
 
@@ -62,6 +70,9 @@ switch ($step) {
     case 1:
 ?>   
 <form name='fsucursal' method="POST" action=''>
+    <input type="hidden" name="limit" value="<?php echo htmlspecialchars($limit); ?>">
+    <input type="hidden" name="page" value="<?php echo htmlspecialchars($page); ?>">
+    
 <div class="steampunk-body" style="width: 40vw;">  
      <table>
          <tbody>
