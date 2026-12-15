@@ -122,9 +122,13 @@ if ($dbconn) {
                              $url .= '&limit=' . $limit;
                              $url .= '&page=' . $page;
                              ?>
-
                              <td><input value='-' alt='Borrar' onclick="window.location.href='<?php echo $url; ?>'"  type='button' ></td>                            
-                            <td><a href='editar_sucursal.php?idsuc=<?php echo $row['idsuc']; ?>'><?php echo htmlspecialchars($row['idsuc']); ?></a></td>                                          
+                             <?php 
+                             $url = 'editar_sucursal.php?txt_idsuc=' . $row['idsuc'];
+                             $url .= '&limit=' . $limit;
+                             $url .= '&page=' . $page;
+                             ?>
+                            <td><a href="<?php echo $url; ?>"><?php echo htmlspecialchars($row['idsuc']); ?></a></td>                                          
                             <td><?php echo htmlspecialchars($row['dessuc']); ?></td>
                         </tr>
                     <?php endforeach; ?>

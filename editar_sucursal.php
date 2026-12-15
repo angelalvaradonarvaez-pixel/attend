@@ -1,27 +1,51 @@
 <?php
 require_once './funciones_generales.php';
 // Initialize variables for feedback message
-$text_idsuc = '';
-$text_dessuc = '';
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // SI LA PAGINA SE LLAMA A SI MISMA    
+//$txt_idsuc = '';
+//$txt_dessuc = '';
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
     // Capture and sanitize inputs
-    $text_idsuc = htmlspecialchars(trim($_POST['text_idsuc'] ?? ''));
-    $text_dessuc = htmlspecialchars(trim($_POST['text_dessuc'] ?? ''));
-    // Validate fields
-    $message = '';
-    //  $message .= valida_campo($text_idsuc, 'alfanumerico', 'ID');
-    $message .= valida_campo($text_dessuc, 'texto', 'Descripción','La');
-    if (empty($message)) {
-        $url = 'graba_edicion_sucursal.php?text_idsuc=' . $_POST['text_idsuc'];
-        $url .= '&text_dessuc=' . $_POST['text_dessuc'];
-        echo "<SCRIPT>window.location='$url';</SCRIPT>";
-    } else {
-        $text_idsuc = strtoupper(trim($_REQUEST['text_idsuc']));
-        $text_dessuc = trim($_REQUEST['text_dessuc']);
+    $txt_idsuc = htmlspecialchars(trim($_POST['txt_idsuc'] ?? ''));
+    $txt_dessuc = htmlspecialchars(trim($_POST['txt_dessuc'] ?? ''));
+
+    $limit = trim($_REQUEST['limit'] ?? '');
+    $page = trim($_REQUEST['page'] ?? '');  
+
+    if (isset($_POST['action'])) {
+        $clicked_button = $_POST['action'];
+        if ($clicked_button === 'cancelar') {
+            $url = 'sucursales.php';
+            $url .= '?limit=' . $limit . '&page=' . $page;
+            echo "<SCRIPT>window.location='$url';</SCRIPT>";
+        } elseif ($clicked_button === 'grabar') {
+            $error_seccion1 = '';
+            $error_idsuc = '';
+            $error_dessuc = '';
+
+            $error_dessuc = valida_campo($txt_dessuc, 'texto', 'Descripción', 'La');
+            $error_seccion1 .= $error_dessuc;
+
+            if (empty($error_seccion1)) {
+                $step = 2;  // Ir a grabar registro
+            } else {
+                $step = 1;
+            }
+        }
     }
-} else {  // SI LA PAGINA SE LLAMA DESDE OTRA PAGINA
-    $idsuc = strtoupper(trim($_GET['idsuc'] ?? ''));
-    // --------------------------------------------------------
+} else {  // GET request, initialize form fields with request parameters if available
+    $txt_idsuc = trim($_REQUEST['txt_idsuc'] ?? '');
+//    $txt_dessuc = trim($_REQUEST['txt_dessuc'] ?? '');
+
+    $limit = trim($_REQUEST['limit'] ?? '');
+    $page = trim($_REQUEST['page'] ?? '');  
+
+    $step = (int) ($_REQUEST['step'] ?? 1);
+
+    $error_idsuc =  htmlspecialchars($_REQUEST['error_idsuc'] ?? '');
+    $error_dessuc = '';
+// >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+ // --------------------------------------------------------
     // Database configuration
     $host = 'localhost';
     $dbname = 'Ejemplos';
@@ -39,8 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // SI LA PAGINA SE LLAMA A SI MISMA
         ]);
 
         // Prepare and execute the query safely using a named parameter
-        $stmt = $pdo->prepare('SELECT idsuc, dessuc FROM public."Sucursales" WHERE idsuc = :idsuc');
-        $stmt->execute(['idsuc' => $idsuc]);
+        $stmt = $pdo->prepare('SELECT idsuc, dessuc FROM public."sucursales" WHERE idsuc = :idsuc');
+        $stmt->execute(['idsuc' => $txt_idsuc]);
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
     } catch (PDOException $e) {
         $error = 'Database connection or query failed: ' . $e->getMessage();
@@ -48,11 +72,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // SI LA PAGINA SE LLAMA A SI MISMA
 
     // -------------------------------------------------------------------------------------------
     if ($row) {
-        $text_idsuc = strtoupper(trim($row['idsuc']));
-        $text_dessuc = trim($row['dessuc']);
+        $txt_idsuc = strtoupper(trim($row['idsuc']));
+        $txt_dessuc = trim($row['dessuc']);
     } else {  // REGISTRO NO EXISTE
-        $url = 'sucursales.php?mensaje=En la sucursal ' . $idsuc . ' ! hay inconsitencia de datos, llamar al encargado de sistemas. !';;
-        $url .= '&color=green';
+        $url = 'sucursales.php?mensaje=En la sucursal ' . $idsuc . ' ! hay inconsitencia de datos, llamar al encargado de sistemas. !';
+                $url .= '&limit=' . $limit . '&page=' . $page;
         echo "<SCRIPT>window.location='$url';</SCRIPT>";
     }
 
@@ -61,8 +85,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // SI LA PAGINA SE LLAMA A SI MISMA
     } else {
         $message = '';
     }
+
+// >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 }
-// --------------------------------------------------------
 
 ?>
 <!DOCTYPE html>
@@ -79,30 +104,58 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // SI LA PAGINA SE LLAMA A SI MISMA
 
   <body>
     <h1>Editar sucursal</h1>
-    <div class="steampunk-ledger">
-        <form name='fsucursal' method="POST" action=''>               
-         
-            <div class="form-group">
-                <label for="text_idsuc">ID</label>
-                 <!-- Standard text field -->
-                <input type="text" id="text_idsuc" name="text_idsuc" maxlength="20" readonly value="<?php echo htmlspecialchars($text_idsuc); ?>" >
-            </div>
-            <div class="form-group">
-                <label for="text_dessuc">*Descripción</label>
-                <!-- Standard text field -->
-                <input type="text" id="text_dessuc" name="text_dessuc" maxlength="40" autocomplete="off" value="<?php echo htmlspecialchars($text_dessuc); ?>" >
+  <?php
+switch ($step) {
+    case 1:
+?>   
+<form name='fsucursal' method="POST" action=''>
+    <input type="hidden" name="limit" value="<?php echo htmlspecialchars($limit); ?>">
+    <input type="hidden" name="page" value="<?php echo htmlspecialchars($page); ?>">
+    
+<div class="steampunk-body" style="width: 40vw;">  
+     <table>
+         <tbody>
+             <tr>
+                <td>        
+                    <div class="form-group">                
+                         <?php if (empty($error_idsuc)) { ?>
+                                   <label for="txt_idsuc">*ID</label>
+                          <?php } else { ?>
+                                   <label for="txt_idsuc" class="red-text"><?php echo $error_idsuc; ?></label>
+                          <?php } ?>
+                         <input type="text" id="txt_idsuc" name="txt_idsuc" maxlength="3" style="width: 10%;" readonly value="<?php echo $txt_idsuc; ?>" >
+                    </div>
+
+                    <div class="form-group">
+                         <?php if (empty($error_dessuc)) { ?>
+                                   <label for="txt_dessuc">*Descripción</label>
+                          <?php } else { ?>
+                                   <label for="txt_dessuc" class="red-text"><?php echo $error_dessuc; ?></label>
+                          <?php } ?>
+                          <!-- Standard text field -->
+                          <input type="text" id="txt_dessuc" name="txt_dessuc" maxlength="40" autocomplete="off" style="width: 50%;" value="<?php echo $txt_dessuc; ?>" >
+                    </div>
+                </td>
+              </tr>
+          </tbody>
+      </table>
+</div> <!-- Close steampunk-body -->
+ </br>
+        <div class="steampunk-footer">   
+            <div style="display: flex; gap: 10px;">
+                  <button type="submit" name="action" value="cancelar" class="steampunk-btn" >Cancelar</button>                   
+                  <button type="submit" name="action" value="grabar" class="steampunk-btn" >Grabar</button>                   
             </div>            
-                 <div style="display: flex; gap: 10px;">
-                  <input value='Cancelar' onclick="regresar('sucursal')" type='button' class="steampunk-btn"> 
-                  <button type="submit" class="steampunk-btn" >Grabar</button> 
-            </div>
-        </form>
-<!--     Mensaje de validación al pie de la página si existe -->
-        <?php if (!empty($message)): ?>
-            <div class="ledger-response">
-                <?php echo $message; ?>
-            </div>
-        <?php endif; ?>
-    </div>
-    </body>
+        </div> <!-- Close steampunk-footer -->
+</form>
+<?php break; ?>
+<?php case 2: ?>               
+<?php
+        $url = 'graba_edicion_sucursal.php?txt_idsuc=' . $_POST['txt_idsuc'];
+        $url .= '&txt_dessuc=' . $_POST['txt_dessuc'];
+        echo "<SCRIPT>window.location='$url';</SCRIPT>";
+?>    
+<?php break; ?>
+<?php } // End switch ?>
+</body>
 </html>
