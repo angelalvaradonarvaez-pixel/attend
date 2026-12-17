@@ -1,8 +1,5 @@
 <?php
 require_once './funciones_generales.php';
-// Initialize variables for feedback message
-//$txt_idsuc = '';
-//$txt_dessuc = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
     // Capture and sanitize inputs
@@ -153,6 +150,8 @@ switch ($step) {
 <?php
         $url = 'graba_edicion_sucursal.php?txt_idsuc=' . $_POST['txt_idsuc'];
         $url .= '&txt_dessuc=' . $_POST['txt_dessuc'];
+        $url .= '&limit=' . $limit;
+        $url .= '&page=' . $page;
         echo "<SCRIPT>window.location='$url';</SCRIPT>";
 ?>    
 <?php break; ?>

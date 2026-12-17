@@ -50,7 +50,7 @@ if ($dbconn) {
     }
 
     // 2. Fetch paginated records (assuming table 'Sucursales' with text fields: dessuc & idsuc)
-    $query = 'SELECT   idsuc, dessuc FROM public."sucursales" ORDER BY idsuc DESC LIMIT $1 OFFSET $2';
+    $query = 'SELECT   idsuc, dessuc FROM public."sucursales" ORDER BY idsuc ASC LIMIT $1 OFFSET $2';
     $result = @pg_query_params($dbconn, $query, array($limit, $offset));
 
     if ($result) {
@@ -83,7 +83,7 @@ if ($dbconn) {
     <h1>Sucursales</h1>
      <?php echo sucursales_steampunk_menu($menu_abc, $limit, $page); ?>
      <br>
-    <div class="steampunk-container">
+    <div class="steampunk-body" style="width: 30%;">
         <?php if (!empty($db_error)): ?>
             <div class="error-box">
                 <?php echo htmlspecialchars($db_error); ?>
@@ -110,6 +110,7 @@ if ($dbconn) {
                     <th></th> 
                     <th>ID</th>
                     <th>Descripción</th>
+                    <th></th> 
                 </tr>
             </thead>
             <tbody>
@@ -117,24 +118,31 @@ if ($dbconn) {
                     <?php foreach ($records as $row): ?>
                         <tr> 
                              <?php
-                             $url = 'borra_sucursal.php?idsuc=' . $row['idsuc'] ;
-                             $url .= '&dessuc=' . $row['dessuc'];
+                             $url = 'borra_sucursal.php?txt_idsuc=' . $row['idsuc'] ;
+                             $url .= '&txt_dessuc=' . $row['dessuc'];
                              $url .= '&limit=' . $limit;
                              $url .= '&page=' . $page;
                              ?>
-                             <td><input value='-' alt='Borrar' onclick="window.location.href='<?php echo $url; ?>'"  type='button' ></td>                            
+                             <td style="width: 10%;"><input value='-' alt='Borrar' onclick="window.location.href='<?php echo $url; ?>'"  type='button' ></td>                            
                              <?php 
                              $url = 'editar_sucursal.php?txt_idsuc=' . $row['idsuc'];
                              $url .= '&limit=' . $limit;
                              $url .= '&page=' . $page;
                              ?>
-                            <td><a href="<?php echo $url; ?>"><?php echo htmlspecialchars($row['idsuc']); ?></a></td>                                          
+                            <td style="width: 10%;"><a href="<?php echo $url; ?>"><?php echo htmlspecialchars($row['idsuc']); ?></a></td>                                          
                             <td><?php echo htmlspecialchars($row['dessuc']); ?></td>
+                             <?php
+                             $url  = 'detalle_sucursal.php?txt_idsuc=' . $row['idsuc'] ;
+                             $url .= '&txt_dessuc=' . $row['dessuc'];
+                             $url .= '&limit=' . $limit;
+                             $url .= '&page=' . $page;
+                             ?>
+                             <td style="width: 10%;"><input value='...' alt='Detalle' onclick="window.location.href='<?php echo $url; ?>'"  type='button' ></td>   
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
                     <tr>
-                        <td colspan="2" class="no-records">No se encontraron registros.</td>
+                        <td colspan="4" class="no-records">No se encontraron registros.</td>
                     </tr>
                 <?php endif; ?>
             </tbody>

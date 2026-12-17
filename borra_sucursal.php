@@ -2,11 +2,11 @@
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
     // Capture and sanitize inputs
-    $idsuc = htmlspecialchars(trim($_POST['idsuc'] ?? ''));
-    $dessuc = htmlspecialchars(trim($_POST['dessuc'] ?? ''));
+    $txt_idsuc = htmlspecialchars(trim($_POST['txt_idsuc'] ?? ''));
+    $txt_dessuc = htmlspecialchars(trim($_POST['txt_dessuc'] ?? ''));
 
     $limit = trim($_REQUEST['limit'] ?? '');
-    $page = trim($_REQUEST['page'] ?? '');  
+    $page = trim($_REQUEST['page'] ?? '');
 
     if (isset($_POST['action'])) {
         $clicked_button = $_POST['action'];
@@ -38,23 +38,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
             $sql = 'DELETE FROM public."sucursales" WHERE idsuc = :idsuc';
             $stmt = $pdo->prepare($sql);
 
-            if ($stmt->execute(['idsuc' => $idsuc])) {
+            if ($stmt->execute(['idsuc' => $txt_idsuc])) {
                 // echo "Record deleted successfully.";
-                 $url = 'sucursales.php?mensaje=La sucursal ' . $idsuc . ' ha sido borrada.';
-            echo "<SCRIPT>window.location='$url';</SCRIPT>";
+                $url = 'sucursales.php?mensaje=La sucursal ' . $txt_idsuc . ' ha sido borrada.';
+                echo "<SCRIPT>window.location='$url';</SCRIPT>";
             } else {
                 echo 'Error deleting record.';
             }
 
             // -----------------------------/////////////////////////////////////////////
-          
         }
     }
 } else {  // GET request, initialize form fields with request parameters if available
-    $idsuc = trim($_REQUEST['idsuc'] ?? '');
-    $dessuc = trim($_REQUEST['dessuc'] ?? '');
+    $txt_idsuc = trim($_REQUEST['txt_idsuc'] ?? '');
+    $txt_dessuc = trim($_REQUEST['txt_dessuc'] ?? '');
     $limit = trim($_REQUEST['limit'] ?? '');
-    $page = trim($_REQUEST['page'] ?? '');  
+    $page = trim($_REQUEST['page'] ?? '');
 }
 
 ?>
@@ -73,21 +72,29 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 
 <body>
 <h1>¿ Seguro de borrar ?</h1>
-<div class="form-container">    
+<!-- <div class="form-container">   -->
     <form name='fsucursal' method="POST" action=''>     
-            <input type="hidden" name="idsuc" value="<?php echo htmlspecialchars($idsuc); ?>">
-            <input type="hidden" name="dessuc" value="<?php echo htmlspecialchars($dessuc); ?>">
+            <input type="hidden" name="txt_idsuc" value="<?php echo htmlspecialchars($txt_idsuc); ?>">
+            <input type="hidden" name="txt_dessuc" value="<?php echo htmlspecialchars($txt_dessuc); ?>">
 
             <input type="hidden" name="limit" value="<?php echo htmlspecialchars($limit); ?>">
             <input type="hidden" name="page" value="<?php echo htmlspecialchars($page); ?>">
 
         <div class="steampunk-body" style="width: 40vw;"> 
-           <span class="label-primary">ID:</span>
-           <span class="label-accent"><?php echo $idsuc; ?></span>
-           </br>
-           <span class="label-primary">Descripción:</span>
-           <span class="label-accent"><?php echo $dessuc ?></span>
-        </div> <!-- Close steampunk-ledger -->
+           <table>
+              <tbody>
+                 <tr>
+                   <td>   
+                     <span class="label-primary">ID:</span>
+                     <span class="label-accent"><?php echo $txt_idsuc; ?></span>
+                     </br>
+                     <span class="label-primary">Descripción:</span>
+                     <span class="label-accent"><?php echo $txt_dessuc ?></span>
+                   </td>
+                 <tr>
+                </tbody>
+          </table>
+        </div> <!-- Close steampunk-body -->
            </br>
         <div class="steampunk-footer">    
             <div style="display: flex; gap: 10px;">
@@ -96,6 +103,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
             </div>
         </div> <!-- Close steampunk-footer -->  
     </form>
-</div> <!-- Close container -->
+ <!--   </div> 
 </body>
 </html>
