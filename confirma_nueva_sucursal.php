@@ -40,12 +40,20 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 <div class="form-container">    
     <form name='fsucursal' method="POST" action=''>     
         <div class="steampunk-body" style="width: 40vw;"> 
-           <span class="label-primary">ID:</span>
-           <span class="label-accent"><?php echo $txt_idsuc; ?></span>
-           </br>
-           <span class="label-primary">Descripción:</span>
-           <span class="label-accent"><?php echo $txt_dessuc ?></span>
-        </div> <!-- Close steampunk-ledger -->
+                  <table>
+              <tbody>
+                 <tr>
+                   <td>   
+                      <span class="label-primary">ID:</span>
+                      <span class="label-accent"><?php echo $txt_idsuc; ?></span>
+                       </br>
+                      <span class="label-primary">Descripción:</span>
+                      <span class="label-accent"><?php echo $txt_dessuc ?></span>
+                 </td>
+               </tr>
+              </tbody>
+           </table>
+        </div> <!-- Close steampunk-body -->
            </br>
         <div class="steampunk-footer">    
             <div style="display: flex; gap: 10px;">

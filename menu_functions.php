@@ -41,16 +41,21 @@ function sucursales_steampunk_menu($menu, $limit, $page)
                 <li class="menu-item">
    <?php switch ($topic['title']) {
             case 'Menu': ?>
-         <a href="index.php" class="menu-link">
+                  <a href="index.php" class="menu-link">
     <?php break; ?>
         <?php case 'Agregar': ?>
-        <?php     $url = 'agregar_sucursal.php?limit=' . $limit;
-            $url .= '&page=' . $page;
-        ?>
-         <a href="<?php echo $url; ?>" class="menu-link">
+                   <?php
+                       $url = 'agregar_sucursal.php?limit=' . $limit;
+                       $url .= '&page=' . $page;
+                   ?>
+                      <a href="<?php echo $url; ?>" class="menu-link">
     <?php break; ?>
         <?php case 'Buscar': ?>
-         <a href="prepara_busqueda_sucursal.php" class="menu-link">
+                    <?php
+                      $url = 'prepara_busqueda_sucursal.php?limit=' . $limit;
+                      $url .= '&page=' . $page;
+                    ?>
+                      <a href="<?php echo $url; ?>" class="menu-link">
     <?php break; ?>
    
     <?php } ?>
