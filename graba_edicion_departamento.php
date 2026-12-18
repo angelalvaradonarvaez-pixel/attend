@@ -1,20 +1,21 @@
 
 <?php
 // --------------------------------------------------------------------------------
-//        SE FORMATEAN  (A MAYUSCULAS)  LAS VARIABLES
+//        SE OBTIENEN Y FORMATEAN LAS VARIABLES
 // ----------------------------------------------------------------------------------
-$iddep = htmlspecialchars($_REQUEST['text_iddep']);
-$desdep = htmlspecialchars($_REQUEST['text_desdep']);
 
-$iddep = strtoupper($iddep);
-//$desdep = strtoupper($desdep);
+$iddep = strtoupper(trim($_REQUEST['txt_iddep'] ?? ''));
+$desdep = trim($_REQUEST['txt_desdep'] ?? '');
+
+    $limit = trim($_REQUEST['limit'] ?? '');
+    $page = trim($_REQUEST['page'] ?? '');  
+    
 
 // Database configuration
 $host = 'localhost';
 $dbname = 'Ejemplos';
 $user = 'postgres';
 $password = 'harryh';
-
 
 try {
     // Create a new PDO instance for PostgreSQL
@@ -23,23 +24,19 @@ try {
 
     // Variables for the update
     $success = false;
-    $sql = 'UPDATE public."Departamentos" SET desdep = :desdep WHERE iddep = :iddep';
+    $sql = 'UPDATE public."departamentos" SET desdep = :desdep WHERE iddep = :iddep';
     $stmt = $pdo->prepare($sql);
     $success = $stmt->execute([
         ':iddep' => $iddep,
         ':desdep' => $desdep
     ]);
-
-    // Call the function
-    if ($success) {
-        $url = 'departamentos.php?mensaje=el departamento ' . $iddep . '   ! se ha actualizado correctamente !';;
-        $url .= '&color=green';
-        echo "<SCRIPT>window.location='$url';</SCRIPT>";
-    } else {
-        $url = 'departamentos.php?mensaje=el departamento ' . $iddep . '   ! no se ha podido actualizar !';;
-        $url .= '&color=red';
-        echo "<SCRIPT>window.location='$url';</SCRIPT>";
-    }
+    // -----------------------------------------------------------------
+    $url = 'confirma_edicion_departamento.php?txt_iddep=' . $iddep;
+    $url .= '&txt_desdep=' . $desdep;
+    $url .= '&limit=' . $limit;
+    $url .= '&page=' . $page;
+    echo "<SCRIPT>window.location='$url';</SCRIPT>";
+    // ------------------------------------------------------------------
 } catch (\PDOException $e) {
     echo 'Connection or query failed: ' . $e->getMessage();
 }
