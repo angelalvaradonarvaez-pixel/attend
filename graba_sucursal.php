@@ -1,10 +1,12 @@
-
 <?php
 // --------------------------------------------------------------------------------
 //        SE FORMATEAN  (A MAYUSCULAS)  LAS VARIABLES
 // ----------------------------------------------------------------------------------
 $idsuc = htmlspecialchars($_REQUEST['txt_idsuc']);
 $dessuc = htmlspecialchars($_REQUEST['txt_dessuc']);
+
+$limit = trim($_REQUEST['limit'] ?? '');
+$page = trim($_REQUEST['page'] ?? '');  
 
 $idsuc = strtoupper($idsuc);
 //$dessuc = strtoupper($dessuc);
@@ -42,6 +44,7 @@ if ($exists)  // REGISTRO YA EXISTE
 {
     $url = 'agregar_sucursal.php?error_idsuc=El ID ' . $idsuc . ' ! ya existe  !';
     $url .= '&txt_dessuc=' . $_REQUEST['txt_dessuc'];
+    $url .= '&limit=' . $limit . '&page=' . $page;
     echo "<SCRIPT>window.location='$url';</SCRIPT>";
 } else {
     // ---------------------------------------------------
@@ -59,6 +62,7 @@ if ($exists)  // REGISTRO YA EXISTE
     // -----------------------------------------------------------------
         $url = 'confirma_nueva_sucursal.php?txt_idsuc=' . $idsuc;
         $url .= '&txt_dessuc=' . $dessuc;
+        $url .= '&limit=' . $limit . '&page=' . $page;
         echo "<SCRIPT>window.location='$url';</SCRIPT>";
     // ------------------------------------------------------------------
     } catch (PDOException $e) {

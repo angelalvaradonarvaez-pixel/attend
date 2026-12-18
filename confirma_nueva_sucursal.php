@@ -2,14 +2,19 @@
 $txt_idsuc = '';
 $txt_dessuc = '';
 
+$limit = trim($_REQUEST['limit'] ?? '');
+$page = trim($_REQUEST['page'] ?? '');  
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
     if (isset($_POST['action'])) {
         $clicked_button = $_POST['action'];
         if ($clicked_button === 'agregar') {
-            $url = 'agregar_sucursal.php';
+            $url = 'agregar_sucursal.php?limit=' . $limit;
+            $url .= '&page=' . $page;
             echo "<SCRIPT>window.location='$url';</SCRIPT>";
         } elseif ($clicked_button === 'sucursales') {
-            $url = 'sucursales.php';
+            $url = 'sucursales.php?limit=' . $limit;
+            $url .= '&page=' . $page;
             echo "<SCRIPT>window.location='$url';</SCRIPT>";
         } elseif ($clicked_button === 'menu') {
             $url = 'index.php';

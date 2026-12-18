@@ -19,6 +19,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
             $url .= '&limit=' . $limit;
             $url .= '&page=' . $page;
             echo "<SCRIPT>window.location='$url';</SCRIPT>";
+        } elseif ($clicked_button === 'buscar') {
+            $url = 'prepara_busqueda_sucursal.php?limit=' . $limit;
+            $url .= '&page=' . $page;
+            echo "<SCRIPT>window.location='$url';</SCRIPT>";
         } elseif ($clicked_button === 'sucursales') {
             $url = 'sucursales.php?limit=' . $limit . '&page=' . $page;
             echo "<SCRIPT>window.location='$url';</SCRIPT>";
@@ -73,7 +77,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
             </br>
             <div class="steampunk-footer">
                  <button type="submit" name="action" value="editar" class="steampunk-btn" >Editar</button>    
-                 <button type="submit" name="action" value="borrar" class="steampunk-btn" >Borrar</button>                    
+                 <button type="submit" name="action" value="borrar" class="steampunk-btn" >Borrar</button>   
+                 <button type="submit" name="action" value="buscar" class="steampunk-btn" >Buscar</button>                    
                  <button type="submit" name="action" value="sucursales" class="steampunk-btn" >Sucursales</button>                   
                  <button type="submit" name="action" value="menu" class="steampunk-btn" >Menu</button>                   
             </div>

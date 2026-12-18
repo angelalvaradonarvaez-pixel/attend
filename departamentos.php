@@ -37,7 +37,7 @@ $db_error = '';
 
 if ($dbconn) {
     // 1. Get total record count for pagination math
-    $count_result = @pg_query($dbconn, 'SELECT COUNT(*) FROM public."Departamentos"');
+    $count_result = @pg_query($dbconn, 'SELECT COUNT(*) FROM public."departamentos"');
     if ($count_result) {
         $total_rows = (int) pg_fetch_result($count_result, 0, 0);
         $total_pages = max(1, ceil($total_rows / $limit));
@@ -49,8 +49,8 @@ if ($dbconn) {
         $offset = ($page - 1) * $limit;
     }
 
-    // 2. Fetch paginated records (assuming table 'Departamentos' with text fields: desdep & iddep)
-    $query = 'SELECT   iddep, desdep FROM public."Departamentos" ORDER BY iddep DESC LIMIT $1 OFFSET $2';
+    // 2. Fetch paginated records (assuming table 'departamentos' with text fields: desdep & iddep)
+    $query = 'SELECT   iddep, desdep FROM public."departamentos" ORDER BY iddep ASC LIMIT $1 OFFSET $2';
     $result = @pg_query_params($dbconn, $query, array($limit, $offset));
 
     if ($result) {
@@ -58,7 +58,7 @@ if ($dbconn) {
             $records[] = $row;
         }
     } else {
-        $db_error = "Failed to query the registry table. Ensure table 'Departamentos' exists.";
+        $db_error = "Failed to query the registry table. Ensure table 'departamentos' exists.";
     }
 } else {
     $db_error = 'Failed to connect to PostgreSQL database. Please check your connection parameters.';
@@ -69,7 +69,7 @@ if ($dbconn) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro de Departamentos</title>
+    <title>Registro de departamentos</title>
     <script type="text/javascript" src="./js/funciones.js"></script>
       <link rel="stylesheet" href="./css/style.css">
      <link rel="stylesheet" href="./css/style2.css">
@@ -80,10 +80,10 @@ if ($dbconn) {
 </head>
 <body>
 
-    <h1>Departamentos</h1>
-     <?php echo departamentos_steampunk_menu($menu_abc); ?>
+    <h1>departamentos</h1>
+     <?php echo departamentos_steampunk_menu($menu_abc, $limit, $page); ?>
      <br>
-    <div class="steampunk-container">
+    <div class="steampunk-body" style="width: 30%;">
         <?php if (!empty($db_error)): ?>
             <div class="error-box">
                 <?php echo htmlspecialchars($db_error); ?>
@@ -110,20 +110,39 @@ if ($dbconn) {
                     <th></th> 
                     <th>ID</th>
                     <th>Descripción</th>
+                    <th></th> 
                 </tr>
             </thead>
             <tbody>
                 <?php if (!empty($records)): ?>
                     <?php foreach ($records as $row): ?>
-                        <tr>                            
-                            <td><input value='-' alt='Borrar' onclick='confirma_borrado("<?php echo $row['iddep']; ?>","departamento")' type='button' ></td>   
-                            <td><a href='editar_departamento.php?iddep=<?php echo $row['iddep']; ?>'><?php echo htmlspecialchars($row['iddep']); ?></a></td>                                          
+                        <tr> 
+                             <?php
+                             $url = 'borra_departamento.php?txt_iddep=' . $row['iddep'] ;
+                             $url .= '&txt_desdep=' . $row['desdep'];
+                             $url .= '&limit=' . $limit;
+                             $url .= '&page=' . $page;
+                             ?>
+                             <td style="width: 10%;"><input value='-' alt='Borrar' onclick="window.location.href='<?php echo $url; ?>'"  type='button' ></td>                            
+                             <?php 
+                             $url = 'editar_departamento.php?txt_iddep=' . $row['iddep'];
+                             $url .= '&limit=' . $limit;
+                             $url .= '&page=' . $page;
+                             ?>
+                            <td style="width: 10%;"><a href="<?php echo $url; ?>"><?php echo htmlspecialchars($row['iddep']); ?></a></td>                                          
                             <td><?php echo htmlspecialchars($row['desdep']); ?></td>
+                             <?php
+                             $url  = 'detalle_departamento.php?txt_iddep=' . $row['iddep'] ;
+                             $url .= '&txt_desdep=' . $row['desdep'];
+                             $url .= '&limit=' . $limit;
+                             $url .= '&page=' . $page;
+                             ?>
+                             <td style="width: 10%;"><input value='...' alt='Detalle' onclick="window.location.href='<?php echo $url; ?>'"  type='button' ></td>   
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
                     <tr>
-                        <td colspan="2" class="no-records">No se encontraron registros.</td>
+                        <td colspan="4" class="no-records">No se encontraron registros.</td>
                     </tr>
                 <?php endif; ?>
             </tbody>

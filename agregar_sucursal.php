@@ -4,14 +4,14 @@ require_once './funciones_generales.php';
 $txt_idsuc = '';
 $txt_dessuc = '';
 
+$limit = trim($_REQUEST['limit'] ?? '');
+$page = trim($_REQUEST['page'] ?? '');  
+
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
     // Capture and sanitize inputs
     $txt_idsuc = htmlspecialchars(trim($_POST['txt_idsuc'] ?? ''));
     $txt_dessuc = htmlspecialchars(trim($_POST['txt_dessuc'] ?? ''));
-$limit = trim($_REQUEST['limit'] ?? '');
-$page = trim($_REQUEST['page'] ?? '');  
-
 
     if (isset($_POST['action'])) {
         $clicked_button = $_POST['action'];
@@ -40,10 +40,6 @@ $page = trim($_REQUEST['page'] ?? '');
 } else {  // GET request, initialize form fields with request parameters if available
     $txt_idsuc = strtoupper(trim($_REQUEST['txt_idsuc'] ?? ''));
     $txt_dessuc = trim($_REQUEST['txt_dessuc'] ?? '');
-  
-    $limit = trim($_REQUEST['limit'] ?? '');
-    $page = trim($_REQUEST['page'] ?? '');  
-
     $step = (int) ($_REQUEST['step'] ?? 1);
 
     $error_idsuc =  htmlspecialchars($_REQUEST['error_idsuc'] ?? '');
@@ -114,6 +110,7 @@ switch ($step) {
 <?php
         $url = 'graba_sucursal.php?txt_idsuc=' . $_POST['txt_idsuc'];
         $url .= '&txt_dessuc=' . $_POST['txt_dessuc'];
+        $url .= '&limit=' . $limit . '&page=' . $page;
         echo "<SCRIPT>window.location='$url';</SCRIPT>";
 ?>    
 <?php break; ?>

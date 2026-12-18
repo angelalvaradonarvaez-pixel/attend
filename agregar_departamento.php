@@ -1,33 +1,55 @@
 <?php
 require_once './funciones_generales.php';
 // Initialize variables for feedback message
-$text_iddep = '';
-$text_desdep = '';
+$txt_iddep = '';
+$txt_desdep = '';
+
+
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
     // Capture and sanitize inputs
-    $text_iddep = htmlspecialchars(trim($_POST['text_iddep'] ?? ''));
-    $text_desdep = htmlspecialchars(trim($_POST['text_desdep'] ?? ''));
-    // Validate fields
-    $message = '';
-    $message .= valida_campo($text_iddep, 'alfanumerico', 'ID','El');
-    $message .= valida_campo($text_desdep, 'texto', 'Descripción','La');
-    if (empty($message)) {
-        $url = 'graba_departamento.php?text_iddep=' . $_POST['text_iddep'];
-        $url .= '&text_desdep=' . $_POST['text_desdep'];
-        echo "<SCRIPT>window.location='$url';</SCRIPT>";
-    } else {
-        $text_iddep = strtoupper(trim($_REQUEST['text_iddep']));
-        $text_desdep = strtoupper(trim($_REQUEST['text_desdep']));
+    $txt_iddep = htmlspecialchars(trim($_POST['txt_iddep'] ?? ''));
+    $txt_desdep = htmlspecialchars(trim($_POST['txt_desdep'] ?? ''));
+$limit = trim($_REQUEST['limit'] ?? '');
+$page = trim($_REQUEST['page'] ?? '');  
+
+
+    if (isset($_POST['action'])) {
+        $clicked_button = $_POST['action'];
+        if ($clicked_button === 'cancelar') {
+            $url = 'departamentos.php';
+            $url .= '?limit=' . $limit . '&page=' . $page;
+            echo "<SCRIPT>window.location='$url';</SCRIPT>";
+        } elseif ($clicked_button === 'grabar') {
+            $error_seccion1 = '';
+            $error_iddep= '';
+            $error_desdep = '';
+
+            $error_iddep= valida_campo($txt_iddep, 'alfanumerico', 'ID', 'El');
+            $error_seccion1 .= $error_iddep;
+
+            $error_desdep = valida_campo($txt_desdep, 'texto', 'Descripción', 'La');
+            $error_seccion1 .= $error_desdep;
+
+            if (empty($error_seccion1)) {
+                $step = 2;  // Ir a grabar registro
+            } else {
+                $step = 1;
+            }
+        }
     }
 } else {  // GET request, initialize form fields with request parameters if available
-    $text_iddep = strtoupper(trim($_REQUEST['text_iddep'] ?? ''));
-    $text_desdep = trim($_REQUEST['text_desdep'] ?? '');
-    if (isset($_REQUEST['mensaje'])) {
-        $message = $_REQUEST['mensaje'];
-    } else {
-        $message = '';
-    }
+    $txt_iddep = strtoupper(trim($_REQUEST['txt_iddep'] ?? ''));
+    $txt_desdep = trim($_REQUEST['txt_desdep'] ?? '');
+  
+    $limit = trim($_REQUEST['limit'] ?? '');
+    $page = trim($_REQUEST['page'] ?? '');  
+
+    $step = (int) ($_REQUEST['step'] ?? 1);
+
+    $error_iddep=  htmlspecialchars($_REQUEST['error_iddep'] ?? '');
+    $error_desdep = htmlspecialchars($_REQUEST['error_desdep'] ?? '');
 }
+// >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -43,30 +65,59 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 
   <body>
     <h1>Agregar departamento</h1>
-    <div class="steampunk-ledger">
-        <form name='fsucursal' method="POST" action=''>            
-            <div class="form-group">
-                <label for="text_iddep">*ID</label>
-                 <!-- Standard text field -->
-                <input type="text" id="text_iddep" name="text_iddep" maxlength="20" autocomplete="off" value="<?php echo $text_iddep; ?>" >
-            </div>
-            <div class="form-group">
-                <label for="text_desdep">*Descripción</label>
-                <!-- Standard text field -->
-                <input type="text" id="text_desdep" name="text_desdep" maxlength="40" autocomplete="off" value="<?php echo $text_desdep; ?>" >
-            </div>
-            <div style="display: flex; gap: 10px;">
+  <?php
+switch ($step) {
+    case 1:
+?>   
+<form name='fdepartamento' method="POST" action=''>
+    <input type="hidden" name="limit" value="<?php echo htmlspecialchars($limit); ?>">
+    <input type="hidden" name="page" value="<?php echo htmlspecialchars($page); ?>">
+    
+<div class="steampunk-body" style="width: 40vw;">  
+     <table>
+         <tbody>
+             <tr>
+                <td>        
+                    <div class="form-group">                
+                         <?php if (empty($error_iddep)) { ?>
+                                   <label for="txt_iddep">*ID</label>
+                          <?php } else { ?>
+                                   <label for="txt_iddep" class="red-text"><?php echo $error_iddep; ?></label>
+                          <?php } ?>
+                         <input type="text" id="txt_iddep" name="txt_iddep" maxlength="3" autocomplete="off" style="width: 10%;" value="<?php echo $txt_iddep; ?>" >
+                    </div>
 
-                  <input value='Cancelar' onclick="regresar('departamento')" type='button' class="steampunk-btn"> 
-                  <button type="submit" class="steampunk-btn" >Grabar</button> 
-            </div>
-        </form>
-<!--     Mensaje de validación al pie de la página si existe -->
-        <?php if (!empty($message)): ?>
-            <div class="ledger-response">
-                <?php echo $message; ?>
-            </div>
-        <?php endif; ?>
-    </div>
+                    <div class="form-group">
+                         <?php if (empty($error_desdep)) { ?>
+                                   <label for="txt_desdep">*Descripción</label>
+                          <?php } else { ?>
+                                   <label for="txt_desdep" class="red-text"><?php echo $error_desdep; ?></label>
+                          <?php } ?>
+                          <!-- Standard text field -->
+                          <input type="text" id="txt_desdep" name="txt_desdep" maxlength="40" autocomplete="off" style="width: 50%;" value="<?php echo $txt_desdep; ?>" >
+                    </div>
+                </td>
+              </tr>
+          </tbody>
+      </table>
+</div> <!-- Close steampunk-body -->
+ </br>
+        <div class="steampunk-footer">   
+            <div style="display: flex; gap: 10px;">
+                  <button type="submit" name="action" value="cancelar" class="steampunk-btn" >Cancelar</button>                   
+                  <button type="submit" name="action" value="grabar" class="steampunk-btn" >Grabar</button>                   
+            </div>            
+        </div> <!-- Close steampunk-footer -->
+</form>
+<?php break; ?>
+<?php case 2: ?>               
+<?php
+        $url = 'graba_departamento.php?txt_iddep=' . $_POST['txt_iddep'];
+        $url .= '&txt_desdep=' . $_POST['txt_desdep'];        
+        $url .= '&limit=' . $limit . '&page=' . $page;
+        echo "<SCRIPT>window.location='$url';</SCRIPT>";
+?>    
+<?php break; ?>
+<?php } // End switch ?>
 </body>
 </html>
