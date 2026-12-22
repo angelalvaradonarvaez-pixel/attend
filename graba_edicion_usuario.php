@@ -1,24 +1,23 @@
 
 <?php
 // --------------------------------------------------------------------------------
-//        SE FORMATEAN  (A MAYUSCULAS)  LAS VARIABLES
+//        SE OBTIENEN Y FORMATEAN LAS VARIABLES
 // ----------------------------------------------------------------------------------
-$usuario = htmlspecialchars($_REQUEST['text_usuario']);
-$nombre = htmlspecialchars($_REQUEST['text_nombre']);
-$contra = htmlspecialchars($_REQUEST['text_contra']);
-$lst_tipo = htmlspecialchars($_REQUEST['lsttipo'] ?? '');
 
-$usuario = strtoupper($usuario);
-//$nombre = strtoupper($nombre);
-//$contra = $contra;
-//$lst_tipo = $lst_tipo;
+$usuario = htmlspecialchars($_REQUEST['txt_usuario']);
+$nombre = htmlspecialchars($_REQUEST['txt_nombre']);
+$contra = htmlspecialchars($_REQUEST['txt_contra']);
+$lst_tipo = htmlspecialchars($_REQUEST['lst_tipo'] ?? '');
+
+    $limit = trim($_REQUEST['limit'] ?? '');
+    $page = trim($_REQUEST['page'] ?? '');  
+    
 
 // Database configuration
 $host = 'localhost';
 $dbname = 'Ejemplos';
 $user = 'postgres';
 $password = 'harryh';
-
 
 try {
     // Create a new PDO instance for PostgreSQL
@@ -35,17 +34,16 @@ try {
         ':contra' => $contra,
         ':tipo' => $lst_tipo
     ]);
-
-    // Call the function
-    if ($success) {
-        $url = 'usuarios.php?mensaje=el usuario ' . $usuario . '   ! se ha actualizado correctamente !';;
-        $url .= '&color=green';
-        echo "<SCRIPT>window.location='$url';</SCRIPT>";
-    } else {
-        $url = 'usuarios.php?mensaje=el usuario ' . $usuario . '   ! no se ha podido actualizar !';;
-        $url .= '&color=red';
-        echo "<SCRIPT>window.location='$url';</SCRIPT>";
-    }
+    // -----------------------------------------------------------------
+    $url = 'confirma_edicion_usuario.php?txt_usuario=' . $usuario;
+    $url .= '&txt_nombre=' . $nombre;
+    $url .= '&txt_contra=' . $contra;
+    $url .= '&lst_tipo=' . $lst_tipo;
+    
+    $url .= '&limit=' . $limit;
+    $url .= '&page=' . $page;
+    echo "<SCRIPT>window.location='$url';</SCRIPT>";
+    // ------------------------------------------------------------------
 } catch (\PDOException $e) {
     echo 'Connection or query failed: ' . $e->getMessage();
 }

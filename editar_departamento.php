@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 
     // -------------------------------------------------------------------------------------------
     if ($row) {
-        $txt_iddep = strtoupper(trim($row['iddep']));
+        $txt_iddep = trim($row['iddep']);
         $txt_desdep = trim($row['desdep']);
     } else {  // REGISTRO NO EXISTE
         $url = 'departamentos.php?mensaje=En la departamento ' . $iddep . ' ! hay inconsitencia de datos, llamar al encargado de sistemas. !';

@@ -4,14 +4,14 @@ require_once './funciones_generales.php';
 $txt_iddep = '';
 $txt_desdep = '';
 
+   $limit = trim($_REQUEST['limit'] ?? '');
+    $page = trim($_REQUEST['page'] ?? ''); 
+
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
     // Capture and sanitize inputs
     $txt_iddep = htmlspecialchars(trim($_POST['txt_iddep'] ?? ''));
     $txt_desdep = htmlspecialchars(trim($_POST['txt_desdep'] ?? ''));
-$limit = trim($_REQUEST['limit'] ?? '');
-$page = trim($_REQUEST['page'] ?? '');  
-
 
     if (isset($_POST['action'])) {
         $clicked_button = $_POST['action'];
@@ -40,10 +40,7 @@ $page = trim($_REQUEST['page'] ?? '');
 } else {  // GET request, initialize form fields with request parameters if available
     $txt_iddep = strtoupper(trim($_REQUEST['txt_iddep'] ?? ''));
     $txt_desdep = trim($_REQUEST['txt_desdep'] ?? '');
-  
-    $limit = trim($_REQUEST['limit'] ?? '');
-    $page = trim($_REQUEST['page'] ?? '');  
-
+    
     $step = (int) ($_REQUEST['step'] ?? 1);
 
     $error_iddep=  htmlspecialchars($_REQUEST['error_iddep'] ?? '');

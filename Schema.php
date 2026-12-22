@@ -22,7 +22,7 @@ try {
 }
 
 // Tables to inspect (Note: PostgreSQL table names are case-sensitive if created with quotes)
-$tables = ['empleados','patrones','Biometricos','Departamentos','Empresa','PeriodoInicio','Sucursales','Turnos','usuarios'];
+$tables = ['usuarios','empleados','patrones','Biometricos','departamentos','Empresa','PeriodoInicio','sucursales','Turnos'];
 
 /**
  * Fetch column metadata from information_schema

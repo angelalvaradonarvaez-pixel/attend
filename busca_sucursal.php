@@ -1,8 +1,5 @@
 
 <?php
-// --------------------------------------------------------------------------------
-//        SE FORMATEAN  (A MAYUSCULAS)  LAS VARIABLES
-// ----------------------------------------------------------------------------------
 $idsuc = htmlspecialchars($_REQUEST['txt_idsuc']);
     $limit = trim($_REQUEST['limit'] ?? '');
     $page = trim($_REQUEST['page'] ?? '');

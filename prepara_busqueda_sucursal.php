@@ -9,7 +9,7 @@ if (isset($_REQUEST['mensaje'])) {
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
     // Capture and sanitize inputs
     $txt_idsuc = htmlspecialchars(trim($_POST['txt_idsuc'] ?? ''));
-    $txt_dessuc = htmlspecialchars(trim($_POST['txt_dessuc'] ?? ''));
+    
     $limit = trim($_REQUEST['limit'] ?? '');
     $page = trim($_REQUEST['page'] ?? '');
 

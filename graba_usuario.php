@@ -1,19 +1,19 @@
-
 <?php
 // --------------------------------------------------------------------------------
 //        SE FORMATEAN  (A MAYUSCULAS)  LAS VARIABLES
 // ----------------------------------------------------------------------------------
-$usuario = htmlspecialchars($_REQUEST['text_usuario']);
-$nombre = htmlspecialchars($_REQUEST['text_nombre']);
-$contra = htmlspecialchars($_REQUEST['text_contra']);
-$lst_tipo = htmlspecialchars($_REQUEST['lsttipo'] ?? '');
+$usuario = htmlspecialchars($_REQUEST['txt_usuario']);
+$nombre = htmlspecialchars($_REQUEST['txt_nombre']);
+$contra = htmlspecialchars($_REQUEST['txt_contra']);
+$lst_tipo = htmlspecialchars($_REQUEST['lst_tipo']);
 
-$usuario = strtoupper($usuario);
+$limit = trim($_REQUEST['limit'] ?? '');
+$page = trim($_REQUEST['page'] ?? '');  
+
+//$usuario = strtoupper($usuario);
 //$nombre = strtoupper($nombre);
-//$contra = $contra;
-//$lst_tipo = $lst_tipo;
 // --------------------------------------------------------------------------------------------------------------------
-//            SE VALIDA QUE EL DEPARTAMENTO NO ESTE REPETIDO
+//            SE VALIDA QUE LA SUCURSAL NO ESTE REPETIDA
 // ---------------------------------------------------------------------------------------------------------------------
 // Database configuration
 $host = 'localhost';
@@ -44,20 +44,19 @@ try {
 // -------------------------------------------------------------------------------------------
 if ($exists)  // REGISTRO YA EXISTE
 {
-    $url = 'agregar_usuario.php?mensaje=el usuario ' . $usuario . ' ! ya existe  !';;
-    $url .= '&color=red';
-    $url .= '&text_usuario=' . $_REQUEST['text_usuario'];
-    $url .= '&text_nombre=' . $_REQUEST['text_nombre'];
-    $url .= '&text_contra=' . $_REQUEST['text_contra'];
-    $url .= '&lsttipo=' . $_REQUEST['lsttipo'];
+    $url = 'agregar_usuario.php?error_usuario=El usuario ' . $usuario . ' ! ya existe  !';
+    $url .= '&txt_nombre=' . $_REQUEST['txt_nombre'];
+    $url .= '&txt_contra=' . $_REQUEST['txt_contra'];
+    $url .= '&lst_tipo=' . $_REQUEST['lst_tipo'];
+    $url .= '&limit=' . $limit . '&page=' . $page;
     echo "<SCRIPT>window.location='$url';</SCRIPT>";
 } else {
     // ---------------------------------------------------
     //                      SE GRABA EL REGISTRO
     // ----------------------------------------------------
     try {
-        //   LA CONEXIÓN YA ESTÁ ESTABLECIDA ARRIBA, SOLO SE PREPARA LA CONSULTA
-        $sql = 'INSERT INTO public."usuarios" ("usuario", "nombre", "contra", "tipo") VALUES (:usuario, :nombre, :contra, :tipo)';
+
+     $sql = 'INSERT INTO public."usuarios" (usuario, nombre, contra, tipo) VALUES (:usuario, :nombre, :contra, :tipo)';
         // Prepare and execute statement
         $stmt = $pdo->prepare($sql);
         $stmt->execute([
@@ -66,9 +65,16 @@ if ($exists)  // REGISTRO YA EXISTE
             ':contra' => $contra,
             ':tipo' => $lst_tipo
         ]);
-        $url = 'usuarios.php?mensaje=el usuario ' . $usuario . '  ! se ha registrado correctamente !';;
-        $url .= '&color=green';
+
+
+     
+    // -----------------------------------------------------------------
+        $url = 'confirma_nuevo_usuario.php?txt_usuario=' . $usuario;
+        $url .= '&txt_nombre=' . $nombre;       
+        $url .= '&lst_tipo=' . $lst_tipo;
+        $url .= '&limit=' . $limit . '&page=' . $page;
         echo "<SCRIPT>window.location='$url';</SCRIPT>";
+    // ------------------------------------------------------------------
     } catch (PDOException $e) {
         // Check for duplicate primary key error (SQLSTATE 23505)
         if ($e->getCode() === '23505') {

@@ -91,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 
     // -------------------------------------------------------------------------------------------
     if ($row) {
-        $text_idpat = strtoupper(trim($row['idpat']));
+        $text_idpat = trim($row['idpat']);
         $text_razsoc = trim($row['razsoc']);
         $text_nombre = trim($row['nombre']);
         $text_rfc = trim($row['rfc']);

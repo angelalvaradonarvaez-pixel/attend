@@ -344,3 +344,30 @@ input[type="number"] {
   font-size: 1.1rem;
   cursor: pointer;
 }
+
+ .password-wrapper {
+      display: inline-flex;
+      align-items: center;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 8px;
+      gap: 6px;
+    }
+    .password-wrapper input {
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+    .toggle-btn img {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }

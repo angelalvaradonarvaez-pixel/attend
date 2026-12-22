@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 
     // -------------------------------------------------------------------------------------------
     if ($row) {
-        $txt_idsuc = strtoupper(trim($row['idsuc']));
+        $txt_idsuc = trim($row['idsuc']);
         $txt_dessuc = trim($row['dessuc']);
     } else {  // REGISTRO NO EXISTE
         $url = 'sucursales.php?mensaje=En la sucursal ' . $idsuc . ' ! hay inconsitencia de datos, llamar al encargado de sistemas. !';
