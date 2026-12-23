@@ -3,16 +3,21 @@
 // --------------------------------------------------------------------------------
 //        SE FORMATEAN  (A MAYUSCULAS)  LAS VARIABLES
 // ----------------------------------------------------------------------------------
-$idpat = htmlspecialchars( strtoupper($_REQUEST['text_idpat']));
-$razsoc = htmlspecialchars($_REQUEST['text_razsoc']);
-$nombre = htmlspecialchars($_REQUEST['text_nombre']);
-$rfc = htmlspecialchars($_REQUEST['text_rfc']);
-$regpat = htmlspecialchars($_REQUEST['text_regpat']);
-$dir = htmlspecialchars($_REQUEST['text_dir']);
-$tel1 = htmlspecialchars($_REQUEST['text_tel1']);
-$tel2 = htmlspecialchars($_REQUEST['text_tel2']);
-$email = htmlspecialchars($_REQUEST['text_email']);
+$idpat = htmlspecialchars(strtoupper($_REQUEST['txt_idpat']));
+$razsoc = htmlspecialchars($_REQUEST['txt_razsoc']);
+$nombre = htmlspecialchars($_REQUEST['txt_nombre']);
+$rfc = htmlspecialchars($_REQUEST['txt_rfc']);
+     $rfc = strtoupper($rfc);
+$regpat = htmlspecialchars($_REQUEST['txt_regpat']);
+     $regpat = strtoupper($regpat);
+$dir = htmlspecialchars($_REQUEST['txt_dir']);
+$tel1 = htmlspecialchars($_REQUEST['txt_tel1']);
+$tel2 = htmlspecialchars($_REQUEST['txt_tel2']);
+$email = htmlspecialchars($_REQUEST['txt_email']);
 $email = strtolower($email);
+
+$limit = trim($_REQUEST['limit'] ?? '');
+      $page = trim($_REQUEST['page'] ?? '');  
 
 // --------------------------------------------------------------------------------------------------------------------
 //            SE VALIDA QUE EL ID NO ESTE REPETIDO
@@ -46,16 +51,18 @@ try {
 // -------------------------------------------------------------------------------------------
 if ($exists)  // REGISTRO YA EXISTE
 {
-    $url = 'agregar_patron.php?mensaje=el patron ' . $idpat . ' ! ya existe  !';;
-    $url .= '&color=red';
-    $url .= '&text_razsoc=' .  strtoupper($_REQUEST['text_razsoc']);
-    $url .= '&text_nombre=' . $_REQUEST['text_nombre'];
-    $url .= '&text_rfc=' . $_REQUEST['text_rfc'];
-    $url .= '&text_regpat=' . $_REQUEST['text_regpat'];
-    $url .= '&text_dir=' . $_REQUEST['text_dir'];
-    $url .= '&text_tel1=' . $_REQUEST['text_tel1'];
-    $url .= '&text_tel2=' . $_REQUEST['text_tel2'];
-    $url .= '&text_email=' . $_REQUEST['text_email'];
+    $url = 'agregar_patron.php?error_idpat=El ID ' . $idpat . ' ! ya existe  !';
+    $url .= '&txt_razsoc=' . $_REQUEST['txt_razsoc'];
+    $url .= '&txt_nombre=' . $_REQUEST['txt_nombre'];
+    $url .= '&txt_rfc=' . $_REQUEST['txt_rfc'];
+    $url .= '&txt_regpat=' . $_REQUEST['txt_regpat'];
+    $url .= '&txt_dir=' . $_REQUEST['txt_dir'];
+    $url .= '&txt_tel1=' . $_REQUEST['txt_tel1'];
+    $url .= '&txt_tel2=' . $_REQUEST['txt_tel2'];
+    $url .= '&txt_email=' . $_REQUEST['txt_email'];
+    $url .= '&limit=' . $limit;
+    $url .= '&page=' . $page;
+
     echo "<SCRIPT>window.location='$url';</SCRIPT>";
 } else {
     // ---------------------------------------------------
@@ -78,15 +85,17 @@ if ($exists)  // REGISTRO YA EXISTE
             ':email' => $email
         ]);
         // -----------------------------------------------------------------
-        $url = 'confirma_nuevo_patron.php?text_idpat=' . $idpat;
-        $url .= '&text_razsoc=' . $razsoc;
-        $url .= '&text_nombre=' . $nombre;
-        $url .= '&text_rfc=' . $rfc;
-        $url .= '&text_regpat=' . $regpat;
-        $url .= '&text_dir=' . $dir;
-        $url .= '&text_tel1=' . $tel1;
-        $url .= '&text_tel2=' . $tel2;
-        $url .= '&text_email=' . $email;
+        $url = 'confirma_nuevo_patron.php?txt_idpat=' . $idpat;
+        $url .= '&txt_razsoc=' . $razsoc;
+        $url .= '&txt_nombre=' . $nombre;
+        $url .= '&txt_rfc=' . $rfc;
+        $url .= '&txt_regpat=' . $regpat;
+        $url .= '&txt_dir=' . $dir;
+        $url .= '&txt_tel1=' . $tel1;
+        $url .= '&txt_tel2=' . $tel2;
+        $url .= '&txt_email=' . $email;
+        $url .= '&limit=' . $limit;
+        $url .= '&page=' . $page;        
         echo "<SCRIPT>window.location='$url';</SCRIPT>";
         // ------------------------------------------------------------------
     } catch (PDOException $e) {

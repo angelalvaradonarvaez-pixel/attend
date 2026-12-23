@@ -126,6 +126,7 @@ if ($dbconn) {
                              <td style="width: 10%;"><input value='-' alt='Borrar' onclick="window.location.href='<?php echo $url; ?>'"  type='button' ></td>                            
                              <?php 
                              $url = 'editar_sucursal.php?txt_idsuc=' . $row['idsuc'];
+                             $url .= '&txt_dessuc=' . $row['dessuc'];
                              $url .= '&limit=' . $limit;
                              $url .= '&page=' . $page;
                              ?>

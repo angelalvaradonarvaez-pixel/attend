@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
     }
 } else {  // GET request, initialize form fields with request parameters if available
     $txt_iddep = trim($_REQUEST['txt_iddep'] ?? '');
-//    $txt_desdep = trim($_REQUEST['txt_desdep'] ?? '');
+    $txt_desdep = trim($_REQUEST['txt_desdep'] ?? '');
 
     $limit = trim($_REQUEST['limit'] ?? '');
     $page = trim($_REQUEST['page'] ?? '');  
@@ -41,50 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 
     $error_iddep =  htmlspecialchars($_REQUEST['error_iddep'] ?? '');
     $error_desdep = '';
-// >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
- // --------------------------------------------------------
-    // Database configuration
-    $host = 'localhost';
-    $dbname = 'Ejemplos';
-    $user = 'postgres';
-    $password = 'harryh';
-
-    $row = null;
-    $error = null;
-
-    try {
-        // Connect to PostgreSQL using PDO
-        $dsn = "pgsql:host=$host;dbname=$dbname";
-        $pdo = new PDO($dsn, $user, $password, [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-        ]);
-
-        // Prepare and execute the query safely using a named parameter
-        $stmt = $pdo->prepare('SELECT iddep, desdep FROM public."departamentos" WHERE iddep = :iddep');
-        $stmt->execute(['iddep' => $txt_iddep]);
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    } catch (PDOException $e) {
-        $error = 'Database connection or query failed: ' . $e->getMessage();
-    }
-
-    // -------------------------------------------------------------------------------------------
-    if ($row) {
-        $txt_iddep = trim($row['iddep']);
-        $txt_desdep = trim($row['desdep']);
-    } else {  // REGISTRO NO EXISTE
-        $url = 'departamentos.php?mensaje=En la departamento ' . $iddep . ' ! hay inconsitencia de datos, llamar al encargado de sistemas. !';
-                $url .= '&limit=' . $limit . '&page=' . $page;
-        echo "<SCRIPT>window.location='$url';</SCRIPT>";
-    }
-
-    if (isset($_REQUEST['mensaje'])) {
-        $message = $_REQUEST['mensaje'];
-    } else {
-        $message = '';
-    }
-
-// >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-}
+ }
 
 ?>
 <!DOCTYPE html>

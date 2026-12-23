@@ -1,19 +1,25 @@
 
 <?php
+$limit = trim($_REQUEST['limit'] ?? '');
+$page = trim($_REQUEST['page'] ?? '');
+
 // --------------------------------------------------------------------------------
 //        SE OBTIENEN Y FORMATEAN LAS VARIABLES
 // ----------------------------------------------------------------------------------
 
-$idpat = strtoupper(trim($_REQUEST['text_idpat'] ?? ''));
+$idpat = trim($_REQUEST['txt_idpat'] ?? '');
 
-$razsoc = trim($_REQUEST['text_razsoc'] ?? '');
-$nombre = trim($_REQUEST['text_nombre'] ?? '');
-$rfc = trim($_REQUEST['text_rfc'] ?? '');
-$regpat = trim($_REQUEST['text_regpat'] ?? '');
-$dir = trim($_REQUEST['text_dir'] ?? '');
-$tel1 = trim($_REQUEST['text_tel1'] ?? '');
-$tel2 = trim($_REQUEST['text_tel2'] ?? '');
-$email = trim($_REQUEST['text_email'] ?? '');
+$razsoc = trim($_REQUEST['txt_razsoc'] ?? '');
+$nombre = trim($_REQUEST['txt_nombre'] ?? '');
+$rfc = trim($_REQUEST['txt_rfc'] ?? '');
+      $rfc = strtoupper($rfc);
+$regpat = trim($_REQUEST['txt_regpat'] ?? '');
+      $regpat = strtoupper($regpat);
+$dir = trim($_REQUEST['txt_dir'] ?? '');
+$tel1 = trim($_REQUEST['txt_tel1'] ?? '');
+$tel2 = trim($_REQUEST['txt_tel2'] ?? '');
+$email = trim($_REQUEST['txt_email'] ?? '');
+
 
 // Database configuration
 $host = 'localhost';
@@ -42,15 +48,17 @@ try {
         ':email' => $email
     ]);
     // -----------------------------------------------------------------
-    $url = 'confirma_edicion_patron.php?text_idpat=' . $idpat;
-    $url .= '&text_razsoc=' . $razsoc;
-    $url .= '&text_nombre=' . $nombre;
-    $url .= '&text_rfc=' . $rfc;
-    $url .= '&text_regpat=' . $regpat;
-    $url .= '&text_dir=' . $dir;
-    $url .= '&text_tel1=' . $tel1;
-    $url .= '&text_tel2=' . $tel2;
-    $url .= '&text_email=' . $email;
+    $url = 'confirma_edicion_patron.php?txt_idpat=' . $idpat;
+    $url .= '&txt_razsoc=' . $razsoc;
+    $url .= '&txt_nombre=' . $nombre;
+    $url .= '&txt_rfc=' . $rfc;
+    $url .= '&txt_regpat=' . $regpat;
+    $url .= '&txt_dir=' . $dir;
+    $url .= '&txt_tel1=' . $tel1;
+    $url .= '&txt_tel2=' . $tel2;
+    $url .= '&txt_email=' . $email;
+    $url .= '&limit=' . $limit;
+    $url .= '&page=' . $page;       
     echo "<SCRIPT>window.location='$url';</SCRIPT>";
     // ------------------------------------------------------------------
 } catch (\PDOException $e) {

@@ -103,6 +103,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
             </div>
         </div> <!-- Close steampunk-footer -->  
     </form>
- <!--   </div> 
+ <!--   </div> -->
 </body>
 </html>

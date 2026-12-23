@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
     }
 } else {  // GET request, initialize form fields with request parameters if available
     $txt_idsuc = trim($_REQUEST['txt_idsuc'] ?? '');
-//    $txt_dessuc = trim($_REQUEST['txt_dessuc'] ?? '');
+    $txt_dessuc = trim($_REQUEST['txt_dessuc'] ?? '');
 
     $limit = trim($_REQUEST['limit'] ?? '');
     $page = trim($_REQUEST['page'] ?? '');  
@@ -41,49 +41,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 
     $error_idsuc =  htmlspecialchars($_REQUEST['error_idsuc'] ?? '');
     $error_dessuc = '';
-// >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
- // --------------------------------------------------------
-    // Database configuration
-    $host = 'localhost';
-    $dbname = 'Ejemplos';
-    $user = 'postgres';
-    $password = 'harryh';
-
-    $row = null;
-    $error = null;
-
-    try {
-        // Connect to PostgreSQL using PDO
-        $dsn = "pgsql:host=$host;dbname=$dbname";
-        $pdo = new PDO($dsn, $user, $password, [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-        ]);
-
-        // Prepare and execute the query safely using a named parameter
-        $stmt = $pdo->prepare('SELECT idsuc, dessuc FROM public."sucursales" WHERE idsuc = :idsuc');
-        $stmt->execute(['idsuc' => $txt_idsuc]);
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    } catch (PDOException $e) {
-        $error = 'Database connection or query failed: ' . $e->getMessage();
-    }
-
-    // -------------------------------------------------------------------------------------------
-    if ($row) {
-        $txt_idsuc = trim($row['idsuc']);
-        $txt_dessuc = trim($row['dessuc']);
-    } else {  // REGISTRO NO EXISTE
-        $url = 'sucursales.php?mensaje=En la sucursal ' . $idsuc . ' ! hay inconsitencia de datos, llamar al encargado de sistemas. !';
-                $url .= '&limit=' . $limit . '&page=' . $page;
-        echo "<SCRIPT>window.location='$url';</SCRIPT>";
-    }
-
-    if (isset($_REQUEST['mensaje'])) {
-        $message = $_REQUEST['mensaje'];
-    } else {
-        $message = '';
-    }
-
-// >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 }
 
 ?>

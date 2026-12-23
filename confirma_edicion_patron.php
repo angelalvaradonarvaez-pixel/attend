@@ -1,23 +1,27 @@
 <?php
-$text_idpat = '';
-$text_razsoc = '';
-$text_nombre = '';
-$text_rfc = '';
-$text_regpat = '';
-$text_dir = '';
-$text_tel1 = '';
-$text_tel2 = '';
-$text_email = '';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
+
+$limit = trim($_POST['limit'] ?? '');
+$page = trim($_POST['page'] ?? '');
+
     if (isset($_POST['action'])) {
         $clicked_button = $_POST['action'];
         if ($clicked_button === 'editar') {
-            $text_idpat = trim($_REQUEST['text_idpat'] ?? '');
-            $url = 'editar_patron.php?text_idpat=' . $text_idpat;
-            echo "<SCRIPT>window.location='$url';</SCRIPT>";
+            $url = 'editar_patron.php?txt_idpat=' . $_POST['txt_idpat'];
+            $url .= '&txt_razsoc=' . $_POST['txt_razsoc'];
+            $url .= '&txt_nombre=' . $_POST['txt_nombre'];
+            $url .= '&txt_rfc=' . $_POST['txt_rfc'];
+            $url .= '&txt_regpat=' . $_POST['txt_regpat'];
+            $url .= '&txt_dir=' . $_POST['txt_dir'];
+            $url .= '&txt_tel1=' . $_POST['txt_tel1'];
+            $url .= '&txt_tel2=' . $_POST['txt_tel2'];
+            $url .= '&txt_email=' . $_POST['txt_email'];
+            $url .= '&limit=' . $limit;
+            $url .= '&page=' . $page;
+           echo "<SCRIPT>window.location='$url';</SCRIPT>"; 
         } elseif ($clicked_button === 'patrones') {
-            $url = 'patrones.php';
+            $url = 'patrones.php?limit=' . $limit . '&page=' . $page;
             echo "<SCRIPT>window.location='$url';</SCRIPT>";
         } elseif ($clicked_button === 'menu') {
             $url = 'index.php';
@@ -25,15 +29,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
         }
     }
 } else {  // GET request, initialize form fields with request parameters if available
-    $text_idpat = trim($_REQUEST['text_idpat'] ?? '');
-    $text_razsoc = trim($_REQUEST['text_razsoc'] ?? '');
-    $text_nombre = trim($_REQUEST['text_nombre'] ?? '');
-    $text_rfc = trim($_REQUEST['text_rfc'] ?? '');
-    $text_regpat = trim($_REQUEST['text_regpat'] ?? '');
-    $text_dir = trim($_REQUEST['text_dir'] ?? '');
-    $text_tel1 = trim($_REQUEST['text_tel1'] ?? '');
-    $text_tel2 = trim($_REQUEST['text_tel2'] ?? '');
-    $text_email = trim($_REQUEST['text_email'] ?? '');
+    $limit = trim($_REQUEST['limit'] ?? '');
+    $page = trim($_REQUEST['page'] ?? '');  
+    
+    $txt_idpat = trim($_REQUEST['txt_idpat'] ?? '');
+    $txt_razsoc = trim($_REQUEST['txt_razsoc'] ?? '');
+    $txt_nombre = trim($_REQUEST['txt_nombre'] ?? '');
+    $txt_rfc = trim($_REQUEST['txt_rfc'] ?? '');
+    $txt_regpat = trim($_REQUEST['txt_regpat'] ?? '');
+    $txt_dir = trim($_REQUEST['txt_dir'] ?? '');
+    $txt_tel1 = trim($_REQUEST['txt_tel1'] ?? '');
+    $txt_tel2 = trim($_REQUEST['txt_tel2'] ?? '');
+    $txt_email = trim($_REQUEST['txt_email'] ?? '');
 }
 
 ?>
@@ -53,37 +60,49 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 <body>
 <h1>Patrón editado</h1>
 <div class="form-container">    
-    <form name='fpatrones' method="POST" action=''>     
-        <div class="steampunk-ledger"> 
-           <input type="hidden" name="text_idpat" value="<?php echo htmlspecialchars($text_idpat); ?>">
+    <form name='fpatrones' method="POST" action=''>   
+             <input type="hidden" name="limit" value="<?php echo htmlspecialchars($limit); ?>">
+             <input type="hidden" name="page" value="<?php echo htmlspecialchars($page); ?>">     
 
+             <input type="hidden" name="txt_idpat" value="<?php echo htmlspecialchars($txt_idpat); ?>">
+           <input type="hidden" name="txt_razsoc" value="<?php echo htmlspecialchars($txt_razsoc); ?>">
+           <input type="hidden" name="txt_nombre" value="<?php echo htmlspecialchars($txt_nombre); ?>">
+           <input type="hidden" name="txt_rfc" value="<?php echo htmlspecialchars($txt_rfc); ?>">
+           <input type="hidden" name="txt_regpat" value="<?php echo htmlspecialchars($txt_regpat); ?>">
+           <input type="hidden" name="txt_dir" value="<?php echo htmlspecialchars($txt_dir); ?>">
+           <input type="hidden" name="txt_tel1" value="<?php echo htmlspecialchars($txt_tel1); ?>">
+           <input type="hidden" name="txt_tel2" value="<?php echo htmlspecialchars($txt_tel2); ?>">
+           <input type="hidden" name="txt_email" value="<?php echo htmlspecialchars($txt_email); ?>">
+        
+           <div class="steampunk-ledger"> 
            <span class="label-primary">ID:</span>
-           <span class="label-accent"><?php echo $text_idpat; ?></span>
+           <span class="label-accent"><?php echo $txt_idpat; ?></span>
            </br>
            <span class="label-primary">Razón social:</span>
-           <span class="label-accent"><?php echo $text_razsoc; ?></span>
+           <span class="label-accent"><?php echo $txt_razsoc; ?></span>
            </br>
            <span class="label-primary">Nombre:</span>
-           <span class="label-accent"><?php echo $text_nombre; ?></span>
+           <span class="label-accent"><?php echo $txt_nombre; ?></span>
            </br>
            <span class="label-primary">RFC:</span>
-           <span class="label-accent"><?php echo $text_rfc; ?></span>
+           <span class="label-accent"><?php echo $txt_rfc; ?></span>
            </br>
            <span class="label-primary">Registro patronal:</span>
-           <span class="label-accent"><?php echo $text_regpat; ?></span>
+           <span class="label-accent"><?php echo $txt_regpat; ?></span>
            </br>
            <span class="label-primary">Dirección:</span>
-           <span class="label-accent"><?php echo $text_dir; ?></span>
+           <span class="label-accent"><?php echo $txt_dir; ?></span>
            </br>
            <span class="label-primary">Teléfono 1:</span>
-           <span class="label-accent"><?php echo $text_tel1; ?></span>
+           <span class="label-accent"><?php echo $txt_tel1; ?></span>
            </br>
            <span class="label-primary">Teléfono 2:</span>
-           <span class="label-accent"><?php echo $text_tel2; ?></span>
+           <span class="label-accent"><?php echo $txt_tel2; ?></span>
            </br>
            <span class="label-primary">Email:</span>
-           <span class="label-accent"><?php echo $text_email; ?></span>
+           <span class="label-accent"><?php echo $txt_email; ?></span>
            </br>
+
             <div style="display: flex; gap: 10px;">
                  <button type="submit" name="action" value="editar" class="steampunk-btn" >Editar</button>                    
                  <button type="submit" name="action" value="patrones" class="steampunk-btn" >Patrones</button>                   

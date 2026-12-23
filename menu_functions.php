@@ -108,7 +108,7 @@ function departamentos_steampunk_menu($menu, $limit, $page)
     return ob_get_clean();
 }
 
-function usuarios_steampunk_menu($menu, $limit, $page)
+function usuarios_steampunk_menu($menu,$limit, $page)
 {
     ob_start();
     ?>
@@ -147,7 +147,7 @@ function usuarios_steampunk_menu($menu, $limit, $page)
     return ob_get_clean();
 }
 
-function patrones_steampunk_menu($menu)
+function patrones_steampunk_menu($menu,$limit, $page)
 {
     ob_start();
     ?>
@@ -157,19 +157,26 @@ function patrones_steampunk_menu($menu)
                 <li class="menu-item">
    <?php switch ($topic['title']) {
             case 'Menu': ?>
-         <a href="index.php?topic=<?php echo htmlspecialchars($topic['title']); ?>" class="menu-link">
+                  <a href="index.php" class="menu-link">
     <?php break; ?>
         <?php case 'Agregar': ?>
-         <a href="agregar_patron.php?topic=<?php echo htmlspecialchars($topic['title']); ?>" class="menu-link">
+                   <?php
+                       $url = 'agregar_patron.php?limit=' . $limit;
+                       $url .= '&page=' . $page;
+                   ?>
+                      <a href="<?php echo $url; ?>" class="menu-link">
     <?php break; ?>
         <?php case 'Buscar': ?>
-         <a href="prepara_busqueda_patron.php?topic=<?php echo htmlspecialchars($topic['title']); ?>" class="menu-link">
+                    <?php
+                      $url = 'prepara_busqueda_patron.php?limit=' . $limit;
+                      $url .= '&page=' . $page;
+                    ?>
+                      <a href="<?php echo $url; ?>" class="menu-link">
     <?php break; ?>   
     <?php } ?>
-                    <!-- Pass the topic identifier in the URL -->
-                        <?php echo htmlspecialchars($topic['title']); ?>
-                    </a>
-      
+            <!-- Pass the topic identifier in the URL -->
+            <?php echo htmlspecialchars($topic['title']); ?>
+                </a>      
                 </li>
             <?php endforeach; ?>
         </ul>

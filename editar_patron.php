@@ -2,28 +2,32 @@
 require_once './funciones_generales.php';
 
 // Initialize variables for feedback message
-$text_idpat = '';
-$text_razsoc = '';
-$text_nombre = '';
-$text_rfc = '';
-$text_regpat = '';
-$text_dir = '';
-$text_tel1 = '';
-$text_tel2 = '';
-$text_email = '';
+$txt_idpat = '';
+$txt_razsoc = '';
+$txt_nombre = '';
+$txt_rfc = '';
+$txt_regpat = '';
+$txt_dir = '';
+$txt_tel1 = '';
+$txt_tel2 = '';
+$txt_email = '';
 $step = 1;
+
+$limit = trim($_REQUEST['limit'] ?? '');
+$page = trim($_REQUEST['page'] ?? '');  
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
     // Capture and sanitize inputs
-    $text_idpat = htmlspecialchars(trim($_POST['text_idpat'] ?? ''));
-    $text_razsoc = htmlspecialchars(trim($_POST['text_razsoc'] ?? ''));
-    $text_nombre = htmlspecialchars(trim($_POST['text_nombre'] ?? ''));
-    $text_rfc = htmlspecialchars(trim($_POST['text_rfc'] ?? ''));
-    $text_regpat = htmlspecialchars(trim($_POST['text_regpat'] ?? ''));
-    $text_dir = htmlspecialchars(trim($_POST['text_dir'] ?? ''));
-    $text_tel1 = htmlspecialchars(trim($_POST['text_tel1'] ?? ''));
-    $text_tel2 = htmlspecialchars(trim($_POST['text_tel2'] ?? ''));
-    $text_email = htmlspecialchars(trim($_POST['text_email'] ?? ''));
+    $txt_idpat = htmlspecialchars(trim($_POST['txt_idpat'] ?? ''));
+    $txt_razsoc = htmlspecialchars(trim($_POST['txt_razsoc'] ?? ''));
+    $txt_nombre = htmlspecialchars(trim($_POST['txt_nombre'] ?? ''));
+    $txt_rfc = htmlspecialchars(trim($_POST['txt_rfc'] ?? ''));
+    $txt_regpat = htmlspecialchars(trim($_POST['txt_regpat'] ?? ''));
+
+    $txt_dir = htmlspecialchars(trim($_POST['txt_dir'] ?? ''));
+    $txt_tel1 = htmlspecialchars(trim($_POST['txt_tel1'] ?? ''));
+    $txt_tel2 = htmlspecialchars(trim($_POST['txt_tel2'] ?? ''));
+    $txt_email = htmlspecialchars(trim($_POST['txt_email'] ?? ''));
 
     if (isset($_POST['action'])) {
         $clicked_button = $_POST['action'];
@@ -33,85 +37,72 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
             $step = 2;
         } elseif ($clicked_button === 'cancelar') {
             $url = 'patrones.php';
+            $url .= '?limit=' . $limit ;
+            $url .= '&page=' . $page;
             echo "<SCRIPT>window.location='$url';</SCRIPT>";
         } elseif ($clicked_button === 'grabar') {
             // Validate fields
-            $message = '';
             $error_seccion1 = '';
+            $error_idpat = '';
+            $error_razsoc = '';
+            $error_nombre = '';
+            $error_rfc = '';
+            $error_regpat = '';
 
-            // $error_seccion1 .= valida_campo($text_idpat, 'alfanumerico', 'ID', 'El');
-            $error_seccion1 .= valida_campo($text_razsoc, 'texto', 'Razón Social', 'La');
-            $error_seccion1 .= valida_campo($text_nombre, 'texto', 'Nombre', 'El');
-            $error_seccion1 .= valida_campo($text_rfc, 'alfanumerico', 'RFC', 'El');
-            $error_seccion1 .= valida_campo($text_regpat, 'registro_patronal', 'Registro Patronal', 'El');
+          //  $error_idpat .= valida_campo($txt_idpat, 'alfanumerico', 'ID', 'El');
+          //  $error_seccion1 .= $error_idpat;
+            $error_razsoc .= valida_campo($txt_razsoc, 'texto', 'Razón Social', 'La');
+            $error_seccion1 .= $error_razsoc;       
+            $error_nombre .= valida_campo($txt_nombre, 'texto', 'Nombre', 'El');
+            $error_seccion1 .= $error_nombre;
+            $error_rfc .= valida_campo($txt_rfc, 'alfanumerico', 'RFC', 'El');
+            $error_seccion1 .= $error_rfc;
+            $error_regpat .= valida_campo($txt_regpat, 'registro_patronal', 'Registro Patronal', 'El');
+            $error_seccion1 .= $error_regpat;
 
             if (empty($error_seccion1)) {
                 $error_seccion2 = '';
-                $error_seccion2 .= valida_campo($text_dir, 'texto', 'Dirección', 'La');
-                //   $message .= valida_campo($text_tel1, 'alfanumerico', 'Teléfono 1', 'El');
-                //   $message .= valida_campo($text_tel2, 'alfanumerico', 'Teléfono 2', 'El');
-                $error_seccion2 .= valida_campo($text_email, 'email', 'Correo electrónico', 'El');
+                $error_dir = valida_campo($txt_dir, 'texto', 'Dirección', 'La');
+                $error_seccion2 .= $error_dir;
+         //       $error_tel1 .= valida_campo($txt_tel1, 'alfanumerico', 'Teléfono 1', 'El');
+         //       $error_seccion2 .= $error_tel1;
+         //       $error_tel2 .= valida_campo($txt_tel2, 'alfanumerico', 'Teléfono 2', 'El');
+         //       $error_seccion2 .= $error_tel2;
+                $error_email = valida_campo($txt_email, 'email', 'Correo electrónico', 'El');
+                $error_seccion2 .= $error_email;
                 if (empty($error_seccion2)) {
                     $step = 3;  // Ir a grabar registro
-                } else {
-                    $message = $error_seccion2;
+                } else {                    
                     $step = 2;
                 }
-            } else {
-                $message = $error_seccion1;
+            } else {                
                 $step = 1;
             }
         }
     }
-} else {  // SI LA PAGINA SE LLAMA DESDE OTRA PAGINA
-    $text_idpat = strtoupper(trim($_GET['text_idpat'] ?? ''));
-    // --------------------------------------------------
-    $host = 'localhost';
-    $dbname = 'Ejemplos';
-    $user = 'postgres';
-    $password = 'harryh';
+} else {  // GET request, initialize form fields with request parameters if available
+    $txt_idpat = strtoupper(trim($_REQUEST['txt_idpat'] ?? ''));
+    $txt_razsoc = trim($_REQUEST['txt_razsoc'] ?? '');
+    $txt_nombre = trim($_REQUEST['txt_nombre'] ?? '');
+    $txt_rfc = trim($_REQUEST['txt_rfc'] ?? '');
+    $txt_regpat = trim($_REQUEST['txt_regpat'] ?? '');
+    $txt_dir = trim($_REQUEST['txt_dir'] ?? '');
+    $txt_tel1 = trim($_REQUEST['txt_tel1'] ?? '');
+    $txt_tel2 = trim($_REQUEST['txt_tel2'] ?? '');
+    $txt_email = trim($_REQUEST['txt_email'] ?? '');
 
-    $row = null;
-    $error = null;
+    $step = (int) ($_REQUEST['step'] ?? 1);
 
-    try {
-        // Connect to PostgreSQL using PDO
-        $dsn = "pgsql:host=$host;dbname=$dbname";
-        $pdo = new PDO($dsn, $user, $password, [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-        ]);
+    $error_idpat =  htmlspecialchars($_REQUEST['error_idpat'] ?? '');
+    $error_razsoc = '';
+    $error_nombre = '';
+    $error_rfc = '';
+    $error_regpat = '';
 
-        // Prepare and execute the query safely using a named parameter
-        $stmt = $pdo->prepare('SELECT idpat, razsoc, nombre, rfc, regpat, dir, tel1, tel2, email FROM public."patrones" WHERE idpat= :text_idpat');
-        $stmt->execute(['text_idpat' => $text_idpat]);
-        $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    } catch (PDOException $e) {
-        $error = 'Database connection or query failed: ' . $e->getMessage();
-    }
-
-    // -------------------------------------------------------------------------------------------
-    if ($row) {
-        $text_idpat = trim($row['idpat']);
-        $text_razsoc = trim($row['razsoc']);
-        $text_nombre = trim($row['nombre']);
-        $text_rfc = trim($row['rfc']);
-        $text_regpat = trim($row['regpat']);
-        $text_dir = trim($row['dir']);
-        $text_tel1 = trim($row['tel1']);
-        $text_tel2 = trim($row['tel2']);
-        $text_email = trim($row['email']);
-        $step = 1;
-    } else {  // REGISTRO NO EXISTE
-        $url = 'patrones.php?mensaje=En el patrón ' .$text_idpat . ' ! hay inconsitencia de datos, llamar al encargado de sistemas. !';;
-        $url .= '&color=green';
-        echo "<SCRIPT>window.location='$url';</SCRIPT>";
-    }
-
-    if (isset($_REQUEST['mensaje'])) {
-        $message = $_REQUEST['mensaje'];
-    } else {
-        $message = '';
-    }
+    $error_dir = '';
+    $error_tel1 = '';
+    $error_tel2 = '';
+    $error_email = '';
 }
 
 ?>
@@ -133,128 +124,175 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
 <h1>Editar patrón</h1>
 <div class="form-container">    
  <form name='fpatrones' method="POST" action=''>     
+    <input type="hidden" name="limit" value="<?php echo htmlspecialchars($limit); ?>">
+    <input type="hidden" name="page" value="<?php echo htmlspecialchars($page); ?>">
        <?php
 switch ($step) {
     case 1:
-?>  <div class="steampunk-ledger"> 
+        ?>
+            <input type="hidden" name="step" value="1">
+
+            <input type="hidden" name="txt_dir" value="<?php echo htmlspecialchars($txt_dir); ?>">
+            <input type="hidden" name="txt_tel1" value="<?php echo htmlspecialchars($txt_tel1); ?>">
+            <input type="hidden" name="txt_tel2" value="<?php echo htmlspecialchars($txt_tel2); ?>">
+            <input type="hidden" name="txt_email" value="<?php echo htmlspecialchars($txt_email); ?>">
+
+    <div class="steampunk-header"> 
             <div style="display: flex; gap: 10px;">
                   <button type="submit" name="action" value="datos_fiscales" class="section-btn" >Datos fiscales</button> 
                   <button type="submit" name="action" value="contacto" class="steampunk-btn" >Contacto</button> 
             </div>
-            </div>
+    </div>
                </br>
-            <div class="steampunk-ledger">
-            <input type="hidden" name="step" value="1">
 
-            <input type="hidden" name="text_dir" value="<?php echo htmlspecialchars($text_dir); ?>">
-            <input type="hidden" name="text_tel1" value="<?php echo htmlspecialchars($text_tel1); ?>">
-            <input type="hidden" name="text_tel2" value="<?php echo htmlspecialchars($text_tel2); ?>">
-            <input type="hidden" name="text_email" value="<?php echo htmlspecialchars($text_email); ?>">
-
+    <div class="steampunk-body" style="width: 40vw;">      
+<table>
+<tbody>
+    <tr>
+          <td>
             <div class="form-group">
-                <label for="text_idpat">ID</label>
-                <input type="text" id="text_idpat" name="text_idpat" maxlength="10" autocomplete="off" readonly value="<?php echo $text_idpat; ?>" >
+               <?php if (empty($error_idpat)) { ?>
+                    <label for="txt_idpat">*ID</label>
+               <?php } else { ?>
+                    <label for="txt_idpat" class="red-text"><?php echo $error_idpat; ?></label>
+               <?php } ?>                
+                <input type="text" id="txt_idpat" name="txt_idpat" maxlength="10" style="width: 10%;" autocomplete="off" readonly  value="<?php echo $txt_idpat; ?>" >
             </div>
            
             <div class="form-group">
-                <label for="text_razsoc">*Razón Social</label>
-                <input type="text" id="text_razsoc" name="text_razsoc" maxlength="80" autocomplete="off" value="<?php echo $text_razsoc; ?>" >
+               <?php if (empty($error_razsoc)) { ?>
+                    <label for="txt_razsoc">*Razón Social</label>
+               <?php } else { ?>
+                    <label for="txt_razsoc" class="red-text"><?php echo $error_razsoc; ?></label>
+               <?php } ?>                
+                <input type="text" id="txt_razsoc" name="txt_razsoc" maxlength="80" style="width: 80%;" autocomplete="off" value="<?php echo $txt_razsoc; ?>" >
             </div>
 
             <div class="form-group">
-                <label for="text_nombre">*Nombre</label>
-                <input type="text" id="text_nombre" name="text_nombre" maxlength="80" autocomplete="off" value="<?php echo $text_nombre; ?>" >
+               <?php if (empty($error_nombre)) { ?>
+                    <label for="txt_nombre">*Nombre</label>
+               <?php } else { ?>
+                    <label for="txt_nombre" class="red-text"><?php echo $error_nombre; ?></label>
+               <?php } ?>                
+                <input type="text" id="txt_nombre" name="txt_nombre" maxlength="80" style="width: 80%;" autocomplete="off" value="<?php echo $txt_nombre; ?>" >
             </div>
 
             <div class="form-group">
-                <label for="text_rfc">*RFC</label>
-                <input type="text" id="text_rfc" name="text_rfc" maxlength="15" autocomplete="off"  style="text-transform: uppercase;" value="<?php echo $text_rfc; ?>" >
+               <?php if (empty($error_rfc)) { ?>
+                    <label for="txt_rfc">*RFC</label>
+               <?php } else { ?>
+                    <label for="txt_rfc" class="red-text"><?php echo $error_rfc; ?></label>
+               <?php } ?>                
+                <input type="text" id="txt_rfc" name="txt_rfc" maxlength="15" autocomplete="off"  style="text-transform: uppercase; width: 15%;" value="<?php echo $txt_rfc; ?>" >
             </div>
             <div class="form-group">
-                <label for="text_regpat">*Registro Patronal</label>
-                <input type="text" id="text_regpat" name="text_regpat" maxlength="15" autocomplete="off" style="text-transform: uppercase;" value="<?php echo $text_regpat; ?>" >
-            </div>
-
-           <div style="display: flex; gap: 10px;">
+               <?php if (empty($error_regpat)) { ?>
+                    <label for="txt_regpat">*Registro Patronal</label>
+               <?php } else { ?>
+                    <label for="txt_regpat" class="red-text"><?php echo $error_regpat; ?></label>
+               <?php } ?>                
+                <input type="text" id="txt_regpat" name="txt_regpat" maxlength="15" autocomplete="off" style="text-transform: uppercase; width: 15%;" value="<?php echo $txt_regpat; ?>" >
+            </div>       
+     </td>
+    </tr>
+   </tbody>
+</table>
+</div> <!-- Close steampunk-body -->
+</br>
+        <div class="steampunk-footer">   
+            <div style="display: flex; gap: 10px;">
                   <button type="submit" name="action" value="cancelar" class="steampunk-btn" >Cancelar</button>                   
                   <button type="submit" name="action" value="grabar" class="steampunk-btn" >Grabar</button>                   
-            </div>
-        </div> <!-- Close steampunk-ledger -->
-<!--     Mensaje de validación al pie de la página si existe -->
-        <?php if (!empty($message)): ?>
-            <div class="ledger-response">
-                <?php echo $message; ?>
-            </div>
-        <?php endif; ?>   
-     <?php break; ?>
+            </div>            
+        </div> <!-- Close steampunk-footer -->
+
+    <?php break; ?>
     <?php case 2: ?>
-            <div class="steampunk-ledger">
-            <div style="display: flex; gap: 10px;">
-                  <button type="submit" name="action" value="datos_fiscales" class="steampunk-btn" >Datos fiscales</button> 
-                  <button type="submit" name="action" value="contacto" class="section-btn" >Contacto</button> 
-            </div>
-            </div>
-            </br>
-        <div class="steampunk-ledger">
             <input type="hidden" name="step" value="2">
             
             <!-- Pass step 1 fields forward as hidden inputs -->
-            <input type="hidden" name="text_idpat" value="<?php echo htmlspecialchars($text_idpat); ?>">
-            <input type="hidden" name="text_razsoc" value="<?php echo htmlspecialchars($text_razsoc); ?>">
-            <input type="hidden" name="text_nombre" value="<?php echo htmlspecialchars($text_nombre); ?>">
-            <input type="hidden" name="text_rfc" value="<?php echo htmlspecialchars($text_rfc); ?>">
-            <input type="hidden" name="text_regpat" value="<?php echo htmlspecialchars($text_regpat); ?>">
-            
+            <input type="hidden" name="txt_idpat" value="<?php echo htmlspecialchars($txt_idpat); ?>">
+            <input type="hidden" name="txt_razsoc" value="<?php echo htmlspecialchars($txt_razsoc); ?>">
+            <input type="hidden" name="txt_nombre" value="<?php echo htmlspecialchars($txt_nombre); ?>">
+            <input type="hidden" name="txt_rfc" value="<?php echo htmlspecialchars($txt_rfc); ?>">
+            <input type="hidden" name="txt_regpat" value="<?php echo htmlspecialchars($txt_regpat); ?>">
+           <div class="steampunk-header">
+               <div style="display: flex; gap: 10px;">
+                  <button type="submit" name="action" value="datos_fiscales" class="steampunk-btn" >Datos fiscales</button> 
+                  <button type="submit" name="action" value="contacto" class="section-btn" >Contacto</button> 
+               </div>
+            </div>
+            </br>
 
-            <div class="form-group">
-                <label for="text_dir">*Dirección</label>
-                <input type="text" id="text_dir" name="text_dir" maxlength="80" autocomplete="off" value="<?php echo $text_dir; ?>" >
+ <div class="steampunk-body" style="width: 40vw;">
+ <table>
+<tbody>
+    <tr>
+          <td>
+        <div class="form-group">
+               <?php if (empty($error_dir)) { ?>
+                    <label for="txt_dir">*Dirección</label>
+               <?php } else { ?>
+                    <label for="txt_dir" class="red-text"><?php echo $error_dir; ?></label>
+               <?php } ?>                
+                <input type="text" id="txt_dir" name="txt_dir" maxlength="80" autocomplete="off" style="width: 80%;" value="<?php echo $txt_dir; ?>" >
             </div>
             <div class="form-group">
-                <label for="text_tel1">Teléfono 1</label>
-                <input type="text" id="text_tel1" name="text_tel1" maxlength="15" autocomplete="off" value="<?php echo $text_tel1; ?>" >
+               <?php if (empty($error_tel1)) { ?>
+                    <label for="txt_tel1">Teléfono 1</label>
+               <?php } else { ?>
+                    <label for="txt_tel1" class="red-text"><?php echo $error_tel1; ?></label>
+               <?php } ?>                
+                <input type="text" id="txt_tel1" name="txt_tel1" maxlength="15" autocomplete="off" style="width: 15%;" value="<?php echo $txt_tel1; ?>" >
             </div>
             <div class="form-group">
-                <label for="text_tel2">Teléfono 2</label>
-                <input type="text" id="text_tel2" name="text_tel2" maxlength="15" autocomplete="off" value="<?php echo $text_tel2; ?>" >
+               <?php if (empty($error_tel2)) { ?>
+                    <label for="txt_tel2">Teléfono 2</label>
+               <?php } else { ?>
+                    <label for="txt_tel2" class="red-text"><?php echo $error_tel2; ?></label>
+               <?php } ?>                
+                <input type="text" id="txt_tel2" name="txt_tel2" maxlength="15" autocomplete="off" style="width: 15%;" value="<?php echo $txt_tel2; ?>" >
             </div> 
             <div class="form-group">
-                <label for="text_email">*Correo electrónico</label>
-                <input type="text" id="text_email" name="text_email" maxlength="80" autocomplete="off" style="text-transform: lowercase;" value="<?php echo $text_email; ?>" >
+               <?php if (empty($error_email)) { ?>
+                    <label for="txt_email">*Correo electrónico</label>
+               <?php } else { ?>
+                    <label for="txt_email" class="red-text"><?php echo $error_email; ?></label>
+               <?php } ?>                
+                <input type="text" id="txt_email" name="txt_email" maxlength="80" autocomplete="off" style="text-transform: lowercase; width: 80%;" value="<?php echo $txt_email; ?>" >
             </div> 
-
-           <div style="display: flex; gap: 10px;">
+      </td>
+    </tr>
+   </tbody>
+</table>
+</div> <!-- Close steampunk-body -->
+    </br>
+        <div class="steampunk-footer">   
+            <div style="display: flex; gap: 10px;">
                   <button type="submit" name="action" value="cancelar" class="steampunk-btn" >Cancelar</button>                   
                   <button type="submit" name="action" value="grabar" class="steampunk-btn" >Grabar</button>                   
-            </div>
-        </div> <!-- Close steampunk-ledger -->
-
-<!--     Mensaje de validación al pie de la página si existe -->
-        <?php if (!empty($message)): ?>
-            <div class="ledger-response">
-                <?php echo $message; ?>
-            </div>
-                <?php endif; ?>  
+            </div>            
+        </div> <!-- Close steampunk-footer -->
         <?php break; ?>
  <?php case 3: ?>               
        <?php
-        $url = 'graba_edicion_patron.php?text_idpat=' . $_POST['text_idpat'];
-        $url .= '&text_razsoc=' . $_POST['text_razsoc'];
-        $url .= '&text_nombre=' . $_POST['text_nombre'];
-        $url .= '&text_rfc=' . $_POST['text_rfc'];
-        $url .= '&text_regpat=' . $_POST['text_regpat'];
-        $url .= '&text_dir=' . $_POST['text_dir'];
-        $url .= '&text_tel1=' . $_POST['text_tel1'];
-        $url .= '&text_tel2=' . $_POST['text_tel2'];
-        $url .= '&text_email=' . $_POST['text_email'];
+        $url = 'graba_edicion_patron.php?txt_idpat=' . $_POST['txt_idpat'];
+        $url .= '&txt_razsoc=' . $_POST['txt_razsoc'];
+        $url .= '&txt_nombre=' . $_POST['txt_nombre'];
+        $url .= '&txt_rfc=' . $_POST['txt_rfc']  ;
+        $url .= '&txt_regpat=' . $_POST['txt_regpat'];
+        $url .= '&txt_dir=' . $_POST['txt_dir'];
+        $url .= '&txt_tel1=' . $_POST['txt_tel1'];
+        $url .= '&txt_tel2=' . $_POST['txt_tel2'];
+        $url .= '&txt_email=' . $_POST['txt_email'];
+        $url .= '&limit=' . $limit ;
+        $url .= '&page=' . $page;
+
         echo "<SCRIPT>window.location='$url';</SCRIPT>";
 ?>    
 <?php break; ?>
 <?php } // End switch ?>
-
-
 </form>
-</div>
-
+</div> 
 </body>
 </html>

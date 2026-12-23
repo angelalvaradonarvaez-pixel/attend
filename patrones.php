@@ -50,7 +50,7 @@ if ($dbconn) {
     }
 
     // 2. Fetch paginated records (assuming table 'Usuarios' with text fields: idusu & desusu)
-    $query = 'SELECT idpat,nombre,rfc,regpat FROM public."patrones" ORDER BY idpat DESC LIMIT $1 OFFSET $2';
+    $query = 'SELECT * FROM public."patrones" ORDER BY idpat DESC LIMIT $1 OFFSET $2';
     $result = @pg_query_params($dbconn, $query, array($limit, $offset));
 
     if ($result) {
@@ -80,9 +80,9 @@ if ($dbconn) {
 </head>
 <body>
     <h1>Patrones</h1>
-     <?php echo patrones_steampunk_menu($menu_abc); ?>
+     <?php echo patrones_steampunk_menu($menu_abc,$limit, $page); ?>
      <br>
-    <div class="steampunk-container">
+    <div class="steampunk-body" style="width: 40%;">
         <?php if (!empty($db_error)): ?>
             <div class="error-box">
                 <?php echo htmlspecialchars($db_error); ?>
@@ -111,22 +111,65 @@ if ($dbconn) {
                     <th>Nombre</th>
                     <th>RFC</th>
                     <th>Reg. Pat.</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (!empty($records)): ?>
                     <?php foreach ($records as $row): ?>
-                        <tr>                            
-                            <td><input value='-' alt='Borrar' onclick='confirma_borrado("<?php echo $row['idpat']; ?>","patron")' type='button' ></td> 
-                            <td><a href='editar_patron.php?text_idpat=<?php echo $row['idpat']; ?>'><?php echo htmlspecialchars($row['idpat']); ?></a></td>                                                                         
-                            <td><?php echo htmlspecialchars($row['nombre']); ?></td>
-                            <td><?php echo htmlspecialchars($row['rfc']); ?></td>
-                            <td><?php echo htmlspecialchars($row['regpat']); ?></td>
+                        <tr>  
+                             <?php
+                             $url = 'borra_patron.php?txt_idpat=' . $row['idpat'] ;
+                             $url .= '&txt_razsoc=' .  $row['razsoc'];
+                             $url .= '&txt_nombre=' .  $row['nombre'];
+                             $url .= '&txt_rfc=' . $row['rfc'];
+                             $url .= '&txt_regpat=' . $row['regpat'];
+                             $url .= '&txt_dir=' . $row['dir'];
+                             $url .= '&txt_tel1=' . $row['tel1'];
+                             $url .= '&txt_tel2=' . $row['tel2'];
+                             $url .= '&txt_email=' . $row['email'];
+
+                             $url .= '&limit=' . $limit;
+                             $url .= '&page=' . $page;
+                             ?>
+                             <td style="width: 10%;"><input value='-' alt='Borrar' onclick="window.location.href='<?php echo $url; ?>'"  type='button' ></td>                             
+                             <?php
+                             $url = 'editar_patron.php?txt_idpat=' . $row['idpat'] ;
+                             $url .= '&txt_razsoc=' .  $row['razsoc'];
+                             $url .= '&txt_nombre=' .  $row['nombre'];
+                             $url .= '&txt_rfc=' . $row['rfc'];
+                             $url .= '&txt_regpat=' . $row['regpat'];
+                             $url .= '&txt_dir=' . $row['dir'];
+                             $url .= '&txt_tel1=' . $row['tel1'];
+                             $url .= '&txt_tel2=' . $row['tel2'];
+                             $url .= '&txt_email=' . $row['email'];
+                             $url .= '&limit=' . $limit;
+                             $url .= '&page=' . $page;
+                             ?>
+                            <td style="width: 10%;"><a href="<?php echo $url; ?>"><?php echo htmlspecialchars($row['idpat']); ?></a></td>                    
+                        
+                            <td style="width: 40%;"><?php echo htmlspecialchars($row['nombre']); ?></td>
+                            <td style="width: 15%;"><?php echo htmlspecialchars($row['rfc']); ?></td>
+                            <td style="width: 15%;"><?php echo htmlspecialchars($row['regpat']); ?></td>
+                             <?php
+                             $url  = 'detalle_patron.php?txt_idpat=' . $row['idpat'] ;
+                             $url .= '&txt_razsoc=' .  $row['razsoc'];
+                             $url .= '&txt_nombre=' .  $row['nombre'];
+                             $url .= '&txt_rfc=' . $row['rfc'];
+                             $url .= '&txt_regpat=' . $row['regpat'];
+                             $url .= '&txt_dir=' . $row['dir'];
+                             $url .= '&txt_tel1=' . $row['tel1'];
+                             $url .= '&txt_tel2=' . $row['tel2'];
+                             $url .= '&txt_email=' . $row['email'];
+                             $url .= '&limit=' . $limit;
+                             $url .= '&page=' . $page;
+                             ?>
+                             <td style="width: 10%;"><input value='...' alt='Detalle' onclick="window.location.href='<?php echo $url; ?>'"  type='button' ></td>   
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
                     <tr>
-                        <td colspan="5" class="no-records">No se encontraron registros.</td>
+                        <td colspan="6" class="no-records">No se encontraron registros.</td>
                     </tr>
                 <?php endif; ?>
             </tbody>

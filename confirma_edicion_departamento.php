@@ -7,8 +7,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
     if (isset($_POST['action'])) {
         $clicked_button = $_POST['action'];
         if ($clicked_button === 'editar') {
-            $txt_iddep = trim($_REQUEST['txt_iddep'] ?? '');
-            $url = 'editar_departamento.php?txt_iddep=' . $txt_iddep;
+            $url = 'editar_departamento.php?txt_iddep=' . $_POST['txt_iddep'];
+            $url .= '&txt_desdep=' . $_POST['txt_desdep'];
             $url .= '&limit=' . $limit;
             $url .= '&page=' . $page;
             echo "<SCRIPT>window.location='$url';</SCRIPT>";
@@ -47,8 +47,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
           <input type="hidden" name="page" value="<?php echo htmlspecialchars($page); ?>">          
 
           <input type="hidden" name="txt_iddep" value="<?php echo htmlspecialchars($txt_iddep); ?>">
+          <input type="hidden" name="txt_desdep" value="<?php echo htmlspecialchars($txt_desdep); ?>">  
 
-        <div class="steampunk-body" style="width: 40vw;">           
+          <div class="steampunk-body" style="width: 40vw;">           
            <span class="label-primary">ID:</span>
            <span class="label-accent"><?php echo $txt_iddep; ?></span>
            </br>

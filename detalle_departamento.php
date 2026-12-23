@@ -7,15 +7,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
     if (isset($_POST['action'])) {
         $clicked_button = $_POST['action'];
         if ($clicked_button === 'editar') {
-            $txt_iddep = trim($_REQUEST['txt_iddep'] ?? '');
-            $url = 'editar_departamento.php?txt_iddep=' . $txt_iddep;
+            $url = 'editar_departamento.php?txt_iddep=' . $_POST['txt_iddep'];
+            $url .= '&txt_desdep=' . $_POST['txt_desdep'];
             $url .= '&limit=' . $limit;
             $url .= '&page=' . $page;
             echo "<SCRIPT>window.location='$url';</SCRIPT>";
         } elseif ($clicked_button === 'borrar') {
-            $txt_iddep = trim($_REQUEST['txt_iddep'] ?? '');
+            $txt_iddep = trim($_POST['txt_iddep'] ?? '');
             $url = 'borra_departamento.php?txt_iddep=' . $txt_iddep;
-            $url .= '&txt_desdep=' . trim($_REQUEST['txt_desdep'] ?? '');
+            $url .= '&txt_desdep=' . trim($_POST['txt_desdep'] ?? '');
             $url .= '&limit=' . $limit;
             $url .= '&page=' . $page;
             echo "<SCRIPT>window.location='$url';</SCRIPT>";
@@ -58,7 +58,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
           <input type="hidden" name="page" value="<?php echo htmlspecialchars($page); ?>">          
 
           <input type="hidden" name="txt_iddep" value="<?php echo htmlspecialchars($txt_iddep); ?>">
-
+          <input type="hidden" name="txt_desdep" value="<?php echo htmlspecialchars($txt_desdep); ?>">
+          
         <div class="steampunk-body" style="width: 40vw;">    
            <table>
               <tbody>       

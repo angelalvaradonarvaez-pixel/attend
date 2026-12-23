@@ -316,7 +316,6 @@ switch ($step) {
    </table>
 </div> <!-- Close steampunk-body -->
        </br>
-
         <div class="steampunk-footer">   
             <div style="display: flex; gap: 10px;">
                   <button type="submit" name="action" value="cancelar" class="steampunk-btn" >Cancelar</button>                   
