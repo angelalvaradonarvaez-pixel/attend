@@ -4,7 +4,7 @@
 //        SE FORMATEAN  (A MAYUSCULAS)  LAS VARIABLES
 // ----------------------------------------------------------------------------------
 $iddep = htmlspecialchars($_REQUEST['txt_iddep']);
-$desdep = htmlspecialchars($_REQUEST['txt_desdep'] ?? '');
+
     $limit = trim($_REQUEST['limit'] ?? '');
     $page = trim($_REQUEST['page'] ?? '');
 
@@ -26,7 +26,7 @@ try {
     ]);
 
     // Prepare and execute the query safely using a named parameter
-    $stmt = $pdo->prepare('SELECT iddep, desdep FROM public."departamentos" WHERE iddep = :iddep');
+    $stmt = $pdo->prepare('SELECT * FROM public."departamentos" WHERE iddep = :iddep');
     $stmt->execute(['iddep' => $iddep]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
 } catch (PDOException $e) {

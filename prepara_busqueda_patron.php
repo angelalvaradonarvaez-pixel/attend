@@ -1,34 +1,47 @@
 <?php
 require_once './funciones_generales.php';
+if (isset($_REQUEST['mensaje'])) {
+    $message = $_REQUEST['mensaje'];
+} else {
+    $message = '';
+}
 // Initialize variables for feedback message
-//$text_idpat = '';
-// $text_nombre    = '';
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submission
+    // Capture and sanitize inputs
+    $txt_idpat = htmlspecialchars(trim($_POST['txt_idpat'] ?? ''));
+  
+    $limit = trim($_REQUEST['limit'] ?? '');
+    $page = trim($_REQUEST['page'] ?? '');
+
     if (isset($_POST['action'])) {
         $clicked_button = $_POST['action'];
         if ($clicked_button === 'cancelar') {
             $url = 'patrones.php';
+            $url .= '?limit=' . $limit . '&page=' . $page;
             echo "<SCRIPT>window.location='$url';</SCRIPT>";
         } elseif ($clicked_button === 'buscar') {
-            $text_idpat = htmlspecialchars(trim($_POST['text_idpat'] ?? ''));
-            // Validate fields
-            $message = '';
-            $message .= valida_campo($text_idpat, 'alfanumerico', 'ID', 'El');
-            //  $message .= valida_campo($text_dessuc, 'texto', 'Descripción');
-            if (empty($message)) {  // TODOS LOS CAMPOS SON VALIDOS
-                $url = 'busca_patron.php?text_idpat=' . $_POST['text_idpat'];
-                echo "<SCRIPT>window.location='$url';</SCRIPT>";
-            } 
+            $error_seccion1 = '';
+            $error_idpat = '';
+
+            $error_idpat = valida_campo($txt_idpat, 'alfanumerico', 'ID', 'El');
+            $error_seccion1 .= $error_idpat;
+
+            if (empty($error_seccion1)) {
+                $step = 2;  // Ir a buscar  registro
+            } else {
+                $step = 1;
+            }
         }
     }
 } else {  // GET request, initialize form fields with request parameters if available
-    $text_idpat = strtoupper(trim($_REQUEST['text_idpat'] ?? ''));
-    if (isset($_REQUEST['mensaje'])) {
-        $message = $_REQUEST['mensaje'];
-    } else {
-        $message = '';
-    }
+    $txt_idpat = '';
+    $error_idpat = '';
+
+    $step = 1;
+    $limit = trim($_REQUEST['limit'] ?? '');
+    $page = trim($_REQUEST['page'] ?? '');
 }
+// >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -43,24 +56,56 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {  // POST request, process form submi
   </head>
 
   <body>
-    <h1>Buscar patrón</h1>
-    <div class="steampunk-ledger">
-        <form name='fpatrones' method="POST" action=''>    
-            <div class="form-group">
-                <label for="text_idpat">*ID</label>
-                <input type="text" id="text_idpat" name="text_idpat" maxlength="10" autocomplete="off" value="<?php echo $text_idpat; ?>" >
-            </div>
-           <div style="display: flex; gap: 10px;">
+    <h1>Buscar patron</h1>
+  <?php
+switch ($step) {
+    case 1:
+?>   
+<form name='fpatron' method="POST" action=''>
+    <input type="hidden" name="limit" value="<?php echo htmlspecialchars($limit); ?>">
+    <input type="hidden" name="page" value="<?php echo htmlspecialchars($page); ?>">
+    
+<div class="steampunk-body" style="width: 40vw;">  
+     <table>
+         <tbody>
+             <tr>
+                <td>        
+                    <div class="form-group">                
+                         <?php if (empty($error_idpat)) { ?>
+                                   <label for="txt_idpat">*ID</label>
+                          <?php } else { ?>
+                                   <label for="txt_idpat" class="red-text"><?php echo $error_idpat; ?></label>
+                          <?php } ?>
+                         <input type="text" id="txt_idpat" name="txt_idpat" maxlength="10" autocomplete="off" style="width: 10%;" value="<?php echo $txt_idpat; ?>" >
+                    </div> 
+                </td>
+              </tr>
+          </tbody>
+      </table>
+</div> <!-- Close steampunk-body -->
+ </br>
+        <div class="steampunk-footer">   
+            <div style="display: flex; gap: 10px;">
                   <button type="submit" name="action" value="cancelar" class="steampunk-btn" >Cancelar</button>                   
                   <button type="submit" name="action" value="buscar" class="steampunk-btn" >Buscar</button>                   
-            </div>
-        </form>
+            </div>            
+        </div> <!-- Close steampunk-footer -->
+</form>
+<?php break; ?>
+<?php case 2: ?>               
+          <?php
+            $url = 'busca_patron.php?txt_idpat=' . $txt_idpat;
+            $url .= '&limit=' . $limit . '&page=' . $page;
+            echo "<SCRIPT>window.location='$url';</SCRIPT>";
+          ?>    
+<?php break; ?>
+<?php } // End switch ?>
+
 <!--     Mensaje de validación al pie de la página si existe -->
         <?php if (!empty($message)): ?>
             <div class="ledger-response">
                 <?php echo $message; ?>
             </div>
         <?php endif; ?>
-    </div>
 </body>
 </html>

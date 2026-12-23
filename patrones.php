@@ -128,7 +128,6 @@ if ($dbconn) {
                              $url .= '&txt_tel1=' . $row['tel1'];
                              $url .= '&txt_tel2=' . $row['tel2'];
                              $url .= '&txt_email=' . $row['email'];
-
                              $url .= '&limit=' . $limit;
                              $url .= '&page=' . $page;
                              ?>
